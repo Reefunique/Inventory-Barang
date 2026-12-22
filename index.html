@@ -16,6 +16,8 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -63,13 +65,13 @@
 <body class="min-h-screen pb-16">
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-full max-w-md px-4 pointer-events-none"></div>
+    <div id="toast-container" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-full max-w-md px-4 pointer-events-none"></div>
 
     <!-- TOP HEADER -->
     <header class="sticky top-0 z-40 bg-[#5348E0] text-white shadow-md header-safe">
         <div class="max-w-lg mx-auto px-4 pb-3 pt-1 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-                <button onclick="toggleDrawer(true)" aria-label="Menu Navigasi" class="w-9 h-9 mt-0.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center transition shrink-0">
+                <button type="button" onclick="toggleDrawer(true)" aria-label="Menu Navigasi" class="w-9 h-9 mt-0.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center transition shrink-0">
                     <i class="fa-solid fa-bars text-base"></i>
                 </button>
 
@@ -89,7 +91,7 @@
                 </div>
             </div>
 
-            <button onclick="syncFromGoogleSheet(true)" title="Sinkronkan Data dari Database" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center transition shrink-0">
+            <button type="button" id="sync-btn" onclick="syncFromGoogleSheet(true)" title="Sinkronkan Data dari Database" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center transition shrink-0">
                 <i id="sync-icon" class="fa-solid fa-arrows-rotate text-sm"></i>
             </button>
         </div>
@@ -97,7 +99,7 @@
 
     <!-- SIDEBAR DRAWER -->
     <div id="nav-drawer-overlay" onclick="toggleDrawer(false)" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
-    <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 bg-white shadow-2xl transform -translate-x-full transition-transform duration-250 ease-out flex flex-col">
+    <aside id="nav-drawer" aria-label="Menu Navigasi" class="fixed top-0 left-0 bottom-0 z-50 w-72 bg-white shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
         <div class="bg-[#5348E0] text-white p-5 pt-8 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-full bg-white text-[#5348E0] flex items-center justify-center font-bold shadow-sm">
@@ -108,49 +110,49 @@
                     <div class="text-[11px] text-indigo-100">Navigasi Cepat Sistem</div>
                 </div>
             </div>
-            <button onclick="toggleDrawer(false)" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center">
+            <button type="button" onclick="toggleDrawer(false)" aria-label="Tutup Menu" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
         <div class="p-3 flex-1 overflow-y-auto space-y-1">
-            <button onclick="navigateFromDrawer('beranda')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-[#5348E0] transition">
+            <button type="button" onclick="navigateFromDrawer('beranda')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-[#5348E0] transition">
                 <i class="fa-solid fa-house w-5 text-center text-[#5348E0]"></i>
                 <span>Beranda Utama</span>
             </button>
-            <button onclick="toggleDrawer(false); openFormModal('KELUAR')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+            <button type="button" onclick="toggleDrawer(false); openFormModal('KELUAR')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
                 <i class="fa-solid fa-hand-holding-box w-5 text-center text-[#0E9F6E]"></i>
                 <span>Form Pengambilan Barang</span>
             </button>
-            <button onclick="toggleDrawer(false); openFormModal('MASUK')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition">
+            <button type="button" onclick="toggleDrawer(false); openFormModal('MASUK')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition">
                 <i class="fa-solid fa-rotate-left w-5 text-center text-amber-600"></i>
                 <span>Form Pemasukan Barang</span>
             </button>
 
             <div class="pt-2 pb-1 px-3.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Panel Admin &amp; Laporan</div>
 
-            <button onclick="navigateFromDrawer('admin', 'barang')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-[#5348E0] transition">
+            <button type="button" onclick="navigateFromDrawer('admin', 'barang')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-[#5348E0] transition">
                 <i class="fa-solid fa-database w-5 text-center text-indigo-600"></i>
                 <span>Database Barang</span>
             </button>
-            <button onclick="navigateFromDrawer('admin', 'konfirmasi')" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition">
+            <button type="button" onclick="navigateFromDrawer('admin', 'konfirmasi')" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition">
                 <span class="flex items-center gap-3">
                     <i class="fa-solid fa-clock w-5 text-center text-amber-500"></i>
                     <span>Menunggu Konfirmasi</span>
                 </span>
                 <span id="drawer-pending-badge" class="hidden bg-rose-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="navigateFromDrawer('admin', 'riwayat')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-[#5348E0] transition">
+            <button type="button" onclick="navigateFromDrawer('admin', 'riwayat')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-[#5348E0] transition">
                 <i class="fa-solid fa-clock-rotate-left w-5 text-center text-slate-500"></i>
                 <span>Riwayat Masuk &amp; Keluar</span>
             </button>
         </div>
 
         <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2">
-            <button id="pwa-install-btn" onclick="installPWA()" class="hidden w-full py-2.5 px-3 bg-[#5348E0] hover:bg-[#4338CA] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
+            <button type="button" id="pwa-install-btn" onclick="installPWA()" class="hidden w-full py-2.5 px-3 bg-[#5348E0] hover:bg-[#4338CA] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
                 <i class="fa-solid fa-download"></i> Install Aplikasi
             </button>
-            <button onclick="toggleDrawer(false); exportToCSV()" class="w-full py-2.5 px-3 bg-white border border-slate-200 hover:border-emerald-300 text-emerald-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs transition">
+            <button type="button" onclick="toggleDrawer(false); exportToCSV()" class="w-full py-2.5 px-3 bg-white border border-slate-200 hover:border-emerald-300 text-emerald-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs transition">
                 <i class="fa-solid fa-file-excel"></i> Download Laporan Excel (.xls)
             </button>
         </div>
@@ -162,11 +164,11 @@
         <!-- VIEW 1: BERANDA -->
         <section id="view-beranda" class="fade-in space-y-4">
             <div class="space-y-3">
-                <button onclick="openFormModal('KELUAR')" class="w-full py-4 px-5 bg-[#0E9F6E] hover:bg-[#0B875D] active:scale-[0.99] text-white rounded-2xl shadow-sm transition flex items-center justify-center gap-3">
+                <button type="button" onclick="openFormModal('KELUAR')" class="w-full py-4 px-5 bg-[#0E9F6E] hover:bg-[#0B875D] active:scale-[0.99] text-white rounded-2xl shadow-sm transition flex items-center justify-center gap-3">
                     <i class="fa-solid fa-hand-holding text-lg"></i>
                     <span class="text-[15px] font-bold tracking-tight">Form Pengambilan Barang</span>
                 </button>
-                <button onclick="openFormModal('MASUK')" class="w-full py-3.5 px-5 bg-white hover:bg-amber-50/60 active:scale-[0.99] text-[#B45309] border-2 border-[#EAB308] rounded-2xl shadow-2xs transition flex items-center justify-center gap-3">
+                <button type="button" onclick="openFormModal('MASUK')" class="w-full py-3.5 px-5 bg-white hover:bg-amber-50/60 active:scale-[0.99] text-[#B45309] border-2 border-[#EAB308] rounded-2xl shadow-2xs transition flex items-center justify-center gap-3">
                     <i class="fa-solid fa-rotate-left text-base text-[#D97706]"></i>
                     <span class="text-[15px] font-bold tracking-tight">Form Pemasukan Barang</span>
                 </button>
@@ -263,7 +265,7 @@
                         <i class="fa-solid fa-clock-rotate-left text-[#5348E0] text-sm"></i>
                         <h3 class="text-sm font-bold text-slate-800">Riwayat Masuk &amp; Keluar Terbaru</h3>
                     </div>
-                    <button onclick="switchMainView('admin', 'riwayat')" class="text-xs font-semibold text-[#5348E0] hover:underline">Lihat Semua</button>
+                    <button type="button" onclick="switchMainView('admin', 'riwayat')" class="text-xs font-semibold text-[#5348E0] hover:underline">Lihat Semua</button>
                 </div>
                 <div id="beranda-recent-list" class="divide-y divide-slate-100"></div>
             </div>
@@ -301,7 +303,7 @@
                 </form>
 
                 <div class="pt-2 border-t border-slate-100">
-                    <button onclick="switchMainView('beranda')" class="text-xs font-semibold text-slate-400 hover:text-slate-600 transition">
+                    <button type="button" onclick="switchMainView('beranda')" class="text-xs font-semibold text-slate-400 hover:text-slate-600 transition">
                         <i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke Beranda
                     </button>
                 </div>
@@ -320,13 +322,13 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="exportToCSV()" title="Download Excel (.xls)" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
+                            <button type="button" onclick="exportToCSV()" title="Download Excel (.xls)" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
                                 <i class="fa-solid fa-file-excel"></i> XLS
                             </button>
-                            <button onclick="lockAdminSession()" title="Kunci Panel Admin" class="px-2.5 py-1.5 bg-slate-100 hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
+                            <button type="button" onclick="lockAdminSession()" title="Kunci Panel Admin" class="px-2.5 py-1.5 bg-slate-100 hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
                                 <i class="fa-solid fa-lock"></i> Kunci
                             </button>
-                            <button onclick="exitAdminPanel()" title="Keluar" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
+                            <button type="button" onclick="exitAdminPanel()" title="Keluar" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
                                 <i class="fa-solid fa-right-from-bracket"></i> Keluar
                             </button>
                         </div>
@@ -346,12 +348,12 @@
                     </div>
 
                     <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                        <button onclick="switchAdminSubTab('barang')" id="subtab-btn-barang" class="admin-subtab-btn py-2 px-2 rounded-lg text-xs font-bold bg-white text-[#5348E0] shadow-2xs transition">Database Barang</button>
-                        <button onclick="switchAdminSubTab('konfirmasi')" id="subtab-btn-konfirmasi" class="admin-subtab-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1">
+                        <button type="button" onclick="switchAdminSubTab('barang')" id="subtab-btn-barang" class="admin-subtab-btn py-2 px-2 rounded-lg text-xs font-bold bg-white text-[#5348E0] shadow-2xs transition">Database Barang</button>
+                        <button type="button" onclick="switchAdminSubTab('konfirmasi')" id="subtab-btn-konfirmasi" class="admin-subtab-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1">
                             <span>Konfirmasi</span>
                             <span id="subtab-pending-badge" class="hidden bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
                         </button>
-                        <button onclick="switchAdminSubTab('riwayat')" id="subtab-btn-riwayat" class="admin-subtab-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Riwayat</button>
+                        <button type="button" onclick="switchAdminSubTab('riwayat')" id="subtab-btn-riwayat" class="admin-subtab-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Riwayat</button>
                     </div>
                 </div>
 
@@ -362,7 +364,7 @@
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                                 <input type="text" id="admin-search-item" oninput="renderAdminItems()" placeholder="Cari nama atau jenis barang..." class="w-full pl-8 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
                             </div>
-                            <button onclick="openItemModal()" class="px-3.5 py-2 bg-[#5348E0] hover:bg-[#4338CA] text-white text-xs font-bold rounded-xl shadow-2xs flex items-center gap-1.5 shrink-0 transition">
+                            <button type="button" onclick="openItemModal()" class="px-3.5 py-2 bg-[#5348E0] hover:bg-[#4338CA] text-white text-xs font-bold rounded-xl shadow-2xs flex items-center gap-1.5 shrink-0 transition">
                                 <i class="fa-solid fa-plus"></i> Barang
                             </button>
                         </div>
@@ -397,11 +399,11 @@
                             <input type="text" id="admin-history-search" oninput="renderAdminHistory()" placeholder="Cari barang, pengambil, no HP, atau supplier..." class="w-full pl-8 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
                         </div>
                         <div class="grid grid-cols-5 gap-1">
-                            <button onclick="setHistoryFilter('ALL')" data-hfilter="ALL" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-bold bg-[#5348E0] text-white transition">Semua</button>
-                            <button onclick="setHistoryFilter('MASUK')" data-hfilter="MASUK" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-semibold bg-slate-100 text-slate-600 transition">Masuk</button>
-                            <button onclick="setHistoryFilter('KELUAR')" data-hfilter="KELUAR" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-semibold bg-slate-100 text-slate-600 transition">Keluar</button>
-                            <button onclick="setHistoryFilter('PENDING')" data-hfilter="PENDING" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-semibold bg-slate-100 text-slate-600 transition">Pending</button>
-                            <button onclick="setHistoryFilter('REJECTED')" data-hfilter="REJECTED" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-semibold bg-slate-100 text-slate-600 transition">Cancel</button>
+                            <button type="button" onclick="setHistoryFilter('ALL')" data-hfilter="ALL" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-bold bg-[#5348E0] text-white transition">Semua</button>
+                            <button type="button" onclick="setHistoryFilter('MASUK')" data-hfilter="MASUK" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-semibold bg-slate-100 text-slate-600 transition">Masuk</button>
+                            <button type="button" onclick="setHistoryFilter('KELUAR')" data-hfilter="KELUAR" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-semibold bg-slate-100 text-slate-600 transition">Keluar</button>
+                            <button type="button" onclick="setHistoryFilter('PENDING')" data-hfilter="PENDING" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-semibold bg-slate-100 text-slate-600 transition">Pending</button>
+                            <button type="button" onclick="setHistoryFilter('REJECTED')" data-hfilter="REJECTED" class="hfilter-btn py-1.5 rounded-lg text-[10px] font-semibold bg-slate-100 text-slate-600 transition">Cancel</button>
                         </div>
                     </div>
                     <div id="admin-history-list" class="space-y-2.5"></div>
@@ -413,11 +415,11 @@
     <!-- BOTTOM NAV -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200/90 shadow-[0_-2px_10px_rgba(15,23,42,0.04)] bottom-nav-safe">
         <div class="max-w-lg mx-auto grid grid-cols-2 h-12">
-            <button onclick="switchMainView('beranda')" id="bottom-nav-beranda" class="flex flex-col items-center justify-center gap-0.5 text-[#5348E0] transition active:scale-95">
+            <button type="button" onclick="switchMainView('beranda')" id="bottom-nav-beranda" class="flex flex-col items-center justify-center gap-0.5 text-[#5348E0] transition active:scale-95">
                 <i class="fa-solid fa-house text-[15px]"></i>
                 <span class="text-[10px] font-bold leading-none">Beranda</span>
             </button>
-            <button onclick="switchMainView('admin')" id="bottom-nav-admin" class="relative flex flex-col items-center justify-center gap-0.5 text-[#9CA3AF] hover:text-slate-600 transition active:scale-95">
+            <button type="button" onclick="switchMainView('admin')" id="bottom-nav-admin" class="relative flex flex-col items-center justify-center gap-0.5 text-[#9CA3AF] hover:text-slate-600 transition active:scale-95">
                 <div class="relative">
                     <i class="fa-solid fa-user-shield text-[15px]"></i>
                     <span id="bottom-nav-badge" class="hidden absolute -top-1.5 -right-2.5 bg-rose-500 text-white text-[8px] font-bold min-w-[14px] h-3.5 px-1 rounded-full flex items-center justify-center border border-white">0</span>
@@ -427,8 +429,8 @@
         </div>
     </nav>
 
-    <!-- MODAL 1: FORM TRANSAKSI MULTI-BARANG (GAYA CHECKOUT + +/- PER JENIS) -->
-    <div id="transaction-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <!-- MODAL 1: FORM TRANSAKSI MULTI-BARANG -->
+    <div id="transaction-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in max-h-[92vh] flex flex-col">
             <div id="tx-modal-header" class="px-4 py-3.5 bg-[#0E9F6E] text-white flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5">
@@ -440,7 +442,7 @@
                         <p id="tx-modal-subtitle" class="text-[10px] text-white/85">Pilih banyak jenis/kategori barang lalu atur jumlah + / -</p>
                     </div>
                 </div>
-                <button onclick="closeFormModal()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
+                <button type="button" onclick="closeFormModal()" aria-label="Tutup Form" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
@@ -448,7 +450,6 @@
             <form id="tx-form" onsubmit="handleTransactionSubmit(event)" class="p-4 space-y-3 overflow-y-auto">
                 <input type="hidden" id="tx-type" value="KELUAR">
 
-                <!-- Katalog Pilih Barang -->
                 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-bold text-slate-700">1. Pilih Jenis &amp; Kategori Barang</span>
@@ -468,7 +469,6 @@
                     <div id="tx-catalog-list" class="max-h-36 overflow-y-auto space-y-1.5 pr-0.5"></div>
                 </div>
 
-                <!-- Keranjang Checkout: Atur Stok + / - per Jenis Barang -->
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <label class="text-[11px] font-bold text-slate-700">2. Daftar Barang Dipilih (+ / - Stok) <span class="text-rose-500">*</span></label>
@@ -477,7 +477,6 @@
                     <div id="tx-cart-list" class="space-y-1.5"></div>
                 </div>
 
-                <!-- Baris Tanggal & Nama/Divisi (2 Kolom) -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Tanggal <span class="text-rose-500">*</span></label>
@@ -489,7 +488,6 @@
                     </div>
                 </div>
 
-                <!-- Baris No. WA & Keterangan (2 Kolom) -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1 truncate">No. WhatsApp <span class="text-rose-500">*</span></label>
@@ -504,7 +502,6 @@
                     </div>
                 </div>
 
-                <!-- Foto Bukti -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="text-[11px] font-bold text-slate-700">Foto Bukti <span class="text-[10px] font-normal text-slate-400">(Kompres &amp; Drive)</span></label>
@@ -530,7 +527,6 @@
                     </div>
                 </div>
 
-                <!-- Ringkasan Checkout -->
                 <div class="px-3 py-2.5 rounded-xl bg-slate-100 flex items-center justify-between text-xs">
                     <div>
                         <span class="text-slate-600 font-medium">Total Item: </span>
@@ -554,7 +550,7 @@
     </div>
 
     <!-- MODAL 2: DETAIL TRANSAKSI -->
-    <div id="tx-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="tx-detail-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in max-h-[90vh] flex flex-col">
             <div class="p-4 sm:p-5 bg-[#5348E0] text-white flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5">
@@ -564,24 +560,24 @@
                         <p id="detail-tx-id" class="text-[11px] text-indigo-100 font-mono">TRX-000</p>
                     </div>
                 </div>
-                <button onclick="closeTxDetailModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="closeTxDetailModal()" aria-label="Tutup Detail" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div id="tx-detail-body" class="p-5 space-y-4 overflow-y-auto text-xs"></div>
             <div class="p-4 border-t border-slate-100 bg-slate-50 shrink-0 flex gap-2">
                 <button id="detail-wa-btn" type="button" class="flex-1 py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow-2xs">
                     <i class="fa-brands fa-whatsapp text-sm"></i> Ingatkan via WA
                 </button>
-                <button onclick="closeTxDetailModal()" class="flex-1 py-3 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">Tutup Detail</button>
+                <button type="button" onclick="closeTxDetailModal()" class="flex-1 py-3 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">Tutup Detail</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL 3: TAMBAH / EDIT BARANG -->
-    <div id="item-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="item-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
             <div class="p-4 sm:p-5 bg-[#5348E0] text-white flex items-center justify-between">
                 <h3 id="item-modal-title" class="text-base font-bold">Tambah Data Barang</h3>
-                <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="closeItemModal()" aria-label="Tutup Modal Barang" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="handleSaveItem(event)" class="p-5 space-y-3.5">
                 <input type="hidden" id="edit-item-id">
@@ -621,7 +617,7 @@
     </div>
 
     <!-- MODAL 4: KONFIRMASI ADMIN -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="confirm-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 fade-in space-y-4">
             <div class="flex items-start gap-3">
                 <div id="confirm-icon-box" class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
@@ -638,8 +634,8 @@
                 <p id="confirm-note-error" class="hidden text-[11px] font-semibold text-rose-600 mt-1">Harap isi alasan pembatalan (Cancel).</p>
             </div>
             <div class="flex gap-2 pt-1">
-                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">Batal</button>
-                <button id="confirm-yes-btn" class="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-sm transition">Ya, Lanjutkan</button>
+                <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">Batal</button>
+                <button type="button" id="confirm-yes-btn" class="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-sm transition">Ya, Lanjutkan</button>
             </div>
         </div>
     </div>
@@ -653,6 +649,7 @@
         const PIN_LOCK_STORAGE_KEY = 'sistem_inventaris_admin_lock_v1';
         const MAX_PIN_ATTEMPTS = 3;
         const LOCKOUT_DURATION_MS = 5 * 60 * 1000;
+        const REQUEST_TIMEOUT_MS = 12000;
 
         let isAdminAuthenticated = false;
         let currentAdminName = 'Admin';
@@ -661,6 +658,25 @@
         let currentCompressedPhotoInfo = '';
         let deferredInstallPrompt = null;
         let txCart = {};
+        let isSyncing = false;
+        let isSubmittingTx = false;
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeExcelHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -685,9 +701,19 @@
             if (installBtn) installBtn.classList.add('hidden');
         }
 
+        async function fetchWithTimeout(url, options = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                return await fetch(url, { ...options, signal: controller.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
         async function postToBackend(payload) {
             if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.trim() === '') return null;
-            const res = await fetch(APPS_SCRIPT_URL, {
+            const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
@@ -700,13 +726,18 @@
                 if (showNotification) showToast('URL Database belum diisi (mode lokal aktif).', 'warning');
                 return;
             }
+            if (isSyncing) return;
+            isSyncing = true;
+
             const icon = document.getElementById('sync-icon');
+            const syncBtn = document.getElementById('sync-btn');
             const statusText = document.getElementById('header-sync-status');
             if (icon) icon.classList.add('fa-spin');
+            if (syncBtn) syncBtn.disabled = true;
             if (statusText) statusText.textContent = 'Menyinkronkan Database...';
 
             try {
-                const res = await fetch(`${APPS_SCRIPT_URL}?action=getAllData&t=${Date.now()}`);
+                const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=getAllData&t=${Date.now()}`);
                 const data = await res.json();
                 if (data && data.success) {
                     state.autoApproveDefault = !!data.autoApproveDefault;
@@ -715,11 +746,17 @@
                     saveState();
                     refreshUI();
                     if (showNotification) showToast('Data berhasil disinkronkan dari Database!', 'success');
+                } else if (showNotification) {
+                    showToast('Respons database tidak valid.', 'warning');
                 }
             } catch (err) {
-                if (showNotification) showToast('Gagal sinkronisasi dengan Database.', 'error');
+                if (showNotification) {
+                    showToast(err.name === 'AbortError' ? 'Sinkronisasi timeout.' : 'Gagal sinkronisasi dengan Database.', 'error');
+                }
             } finally {
+                isSyncing = false;
                 if (icon) icon.classList.remove('fa-spin');
+                if (syncBtn) syncBtn.disabled = false;
                 if (statusText) statusText.textContent = 'Pemasukan & Pengambilan Barang';
             }
         }
@@ -727,7 +764,10 @@
         function getOffsetDate(days) {
             const d = new Date();
             d.setDate(d.getDate() + days);
-            return d.toISOString().split('T')[0];
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
         }
 
         function normalizePhoneWA(raw) {
@@ -773,7 +813,14 @@
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) return JSON.parse(raw);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        autoApproveDefault: !!parsed.autoApproveDefault,
+                        items: Array.isArray(parsed.items) ? parsed.items : [],
+                        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
+                    };
+                }
             } catch (e) {}
             const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
             saveState(fresh);
@@ -784,7 +831,16 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
             } catch (e) {
-                showToast('Gagal menyimpan data lokal.', 'error');
+                const slimData = {
+                    ...data,
+                    transactions: (data.transactions || []).map(t => ({ ...t, photo: '' }))
+                };
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(slimData));
+                    showToast('Penyimpanan penuh: foto lokal diringkas agar data tetap tersimpan.', 'warning');
+                } catch (_) {
+                    showToast('Gagal menyimpan data lokal.', 'error');
+                }
             }
         }
 
@@ -802,7 +858,9 @@
             const parts = dateStr.split('-');
             if (parts.length !== 3) return dateStr;
             const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-            return `${parts[2]} ${months[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
+            const idx = parseInt(parts[1], 10) - 1;
+            if (idx < 0 || idx > 11) return dateStr;
+            return `${parts[2]} ${months[idx]} ${parts[0]}`;
         }
 
         function showToast(msg, type = 'success') {
@@ -821,7 +879,11 @@
                 info: 'fa-circle-info'
             };
             el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg text-xs font-bold transition-all duration-300 ${bgMap[type] || bgMap.info}`;
-            el.innerHTML = `<i class="fa-solid ${iconMap[type] || iconMap.info} text-sm"></i><span>${msg}</span>`;
+            const icon = document.createElement('i');
+            icon.className = `fa-solid ${iconMap[type] || iconMap.info} text-sm`;
+            const text = document.createElement('span');
+            text.textContent = msg;
+            el.append(icon, text);
             container.appendChild(el);
             setTimeout(() => {
                 el.style.opacity = '0';
@@ -966,8 +1028,8 @@
         function toggleDrawer(open) {
             const overlay = document.getElementById('nav-drawer-overlay');
             const drawer = document.getElementById('nav-drawer');
-            if (open) { overlay.classList.remove('hidden'); setTimeout(() => drawer.classList.remove('-translate-x-full'), 10); }
-            else { drawer.classList.add('-translate-x-full'); setTimeout(() => overlay.classList.add('hidden'), 220); }
+            if (open) { overlay.classList.remove('hidden'); requestAnimationFrame(() => drawer.classList.remove('-translate-x-full')); }
+            else { drawer.classList.add('-translate-x-full'); setTimeout(() => overlay.classList.add('hidden'), 200); }
         }
 
         function navigateFromDrawer(mainView, adminSubTab = null) { toggleDrawer(false); switchMainView(mainView, adminSubTab); }
@@ -1047,11 +1109,11 @@
         }
 
         function renderBerandaStats() {
-            const totalStok = state.items.reduce((sum, i) => sum + Number(i.stock), 0);
-            const totalMasukUnit = state.transactions.filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((sum, t) => sum + Number(t.qty), 0);
-            const totalMasukRp = state.transactions.filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((sum, t) => sum + Number(t.totalPrice), 0);
-            const totalKeluarUnit = state.transactions.filter(t => t.type === 'KELUAR' && t.status === 'APPROVED').reduce((sum, t) => sum + Number(t.qty), 0);
-            const totalKeluarRp = state.transactions.filter(t => t.type === 'KELUAR' && t.status === 'APPROVED').reduce((sum, t) => sum + Number(t.totalPrice), 0);
+            const totalStok = state.items.reduce((sum, i) => sum + Number(i.stock || 0), 0);
+            const totalMasukUnit = state.transactions.filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((sum, t) => sum + Number(t.qty || 0), 0);
+            const totalMasukRp = state.transactions.filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((sum, t) => sum + Number(t.totalPrice || 0), 0);
+            const totalKeluarUnit = state.transactions.filter(t => t.type === 'KELUAR' && t.status === 'APPROVED').reduce((sum, t) => sum + Number(t.qty || 0), 0);
+            const totalKeluarRp = state.transactions.filter(t => t.type === 'KELUAR' && t.status === 'APPROVED').reduce((sum, t) => sum + Number(t.totalPrice || 0), 0);
             const pendingCount = state.transactions.filter(t => t.status === 'PENDING').length;
 
             document.getElementById('card-stok-tersedia').textContent = totalStok;
@@ -1066,7 +1128,7 @@
 
         function renderActivityChart() {
             const ctx = document.getElementById('activityBarChart');
-            if (!ctx) return;
+            if (!ctx || typeof Chart === 'undefined') return;
             const filter = document.getElementById('chart-time-filter').value;
             const today = getOffsetDate(0);
             const sevenDaysAgo = getOffsetDate(-7);
@@ -1076,18 +1138,25 @@
                 if (t.status === 'REJECTED' || t.status === 'PENDING') return false;
                 if (filter === 'TODAY') return t.date === today;
                 if (filter === '7DAYS') return t.date >= sevenDaysAgo;
-                if (filter === 'MONTH') return t.date.startsWith(currentMonth);
+                if (filter === 'MONTH') return (t.date || '').startsWith(currentMonth);
                 return true;
             });
 
-            let dates = Array.from(new Set(filteredTx.map(t => t.date))).sort();
+            let dates = Array.from(new Set(filteredTx.map(t => t.date))).filter(Boolean).sort();
             if (dates.length === 0) dates = [today];
 
             const labels = dates.map(d => formatShortDate(d));
-            const masukSeries = dates.map(d => filteredTx.filter(t => t.date === d && t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((s, t) => s + Number(t.qty), 0));
-            const keluarSeries = dates.map(d => filteredTx.filter(t => t.date === d && t.type === 'KELUAR' && t.status === 'APPROVED')).reduce((s, t) => s + Number(t.qty), 0));
+            const masukSeries = dates.map(d => filteredTx.filter(t => t.date === d && t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((s, t) => s + Number(t.qty || 0), 0));
+            const keluarSeries = dates.map(d => filteredTx.filter(t => t.date === d && t.type === 'KELUAR' && t.status === 'APPROVED')).reduce((s, t) => s + Number(t.qty || 0), 0));
 
-            if (activityChart) activityChart.destroy();
+            if (activityChart) {
+                activityChart.data.labels = labels;
+                activityChart.data.datasets[0].data = masukSeries;
+                activityChart.data.datasets[1].data = keluarSeries;
+                activityChart.update();
+                return;
+            }
+
             activityChart = new Chart(ctx, {
                 type: 'bar',
                 data: {
@@ -1119,13 +1188,13 @@
                 pendingContainer.innerHTML = pendingList.slice(0, 4).map(tx => {
                     const isMasuk = tx.type === 'MASUK';
                     return `
-                        <div onclick="openTxDetailModal('${tx.id}')" class="p-3 rounded-xl bg-amber-50/70 hover:bg-amber-100/60 border border-amber-200/80 flex items-center justify-between gap-2.5 cursor-pointer transition">
+                        <div onclick="openTxDetailModal('${escapeHtml(tx.id)}')" class="p-3 rounded-xl bg-amber-50/70 hover:bg-amber-100/60 border border-amber-200/80 flex items-center justify-between gap-2.5 cursor-pointer transition">
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5">
                                     <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded ${isMasuk ? 'bg-amber-200/80 text-amber-900' : 'bg-emerald-100 text-emerald-800'}">${isMasuk ? 'MASUK' : 'KELUAR'}</span>
-                                    <span class="text-xs font-bold text-slate-800 truncate">${tx.itemName} (${tx.qty} ${tx.unit})</span>
+                                    <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(tx.itemName)} (${Number(tx.qty)} ${escapeHtml(tx.unit)})</span>
                                 </div>
-                                <div class="text-[11px] text-slate-500 truncate mt-0.5">${tx.party} • ${formatFullDateID(tx.date)}</div>
+                                <div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(tx.party)} • ${escapeHtml(formatFullDateID(tx.date))}</div>
                             </div>
                             <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">Menunggu ACC</span>
                         </div>
@@ -1140,20 +1209,20 @@
                 const isMasuk = tx.type === 'MASUK';
                 const iconBg = isMasuk ? 'bg-amber-50 text-amber-600 border-amber-200' : (tx.status === 'PENDING' ? 'bg-purple-50 text-[#5348E0] border-purple-200' : 'bg-emerald-50 text-[#0E9F6E] border-emerald-200');
                 return `
-                    <div onclick="openTxDetailModal('${tx.id}')" class="py-2.5 px-1.5 -mx-1.5 rounded-xl hover:bg-slate-50 flex items-center justify-between gap-2.5 cursor-pointer transition">
+                    <div onclick="openTxDetailModal('${escapeHtml(tx.id)}')" class="py-2.5 px-1.5 -mx-1.5 rounded-xl hover:bg-slate-50 flex items-center justify-between gap-2.5 cursor-pointer transition">
                         <div class="flex items-center gap-2.5 min-w-0 flex-1">
                             <div class="w-8 h-8 rounded-xl border ${iconBg} flex items-center justify-center shrink-0 text-xs"><i class="fa-solid ${isMasuk ? 'fa-arrow-down' : 'fa-arrow-up'}"></i></div>
                             <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5"><span class="text-xs font-bold text-slate-800 truncate">${tx.itemName}</span></div>
-                                <div class="text-[10px] text-slate-400 truncate">${tx.party} • ${formatFullDateID(tx.date)}</div>
+                                <div class="flex items-center gap-1.5"><span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(tx.itemName)}</span></div>
+                                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(tx.party)} • ${escapeHtml(formatFullDateID(tx.date))}</div>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
                             <div class="text-right">
-                                <div class="text-xs font-extrabold ${tx.status === 'REJECTED' ? 'text-slate-400 line-through' : (isMasuk ? 'text-amber-600' : 'text-[#0E9F6E]')}">${isMasuk ? '+' : '-'}${tx.qty} ${tx.unit}</div>
+                                <div class="text-xs font-extrabold ${tx.status === 'REJECTED' ? 'text-slate-400 line-through' : (isMasuk ? 'text-amber-600' : 'text-[#0E9F6E]')}">${isMasuk ? '+' : '-'}${Number(tx.qty)} ${escapeHtml(tx.unit)}</div>
                                 <div>${getMiniStatusBadge(tx.status, tx.type)}</div>
                             </div>
-                            <button type="button" onclick="event.stopPropagation(); openTxDetailModal('${tx.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-[#5348E0] text-[#5348E0] hover:text-white text-[11px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-eye text-[10px]"></i><span>Lihat</span></button>
+                            <button type="button" onclick="event.stopPropagation(); openTxDetailModal('${escapeHtml(tx.id)}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-[#5348E0] text-[#5348E0] hover:text-white text-[11px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-eye text-[10px]"></i><span>Lihat</span></button>
                         </div>
                     </div>
                 `;
@@ -1177,23 +1246,23 @@
             document.getElementById('tx-detail-body').innerHTML = `
                 <div class="flex items-center justify-between">
                     ${getMiniStatusBadge(tx.status, tx.type)}
-                    <span class="text-sm font-extrabold ${tx.status === 'REJECTED' ? 'text-slate-400 line-through' : (isMasuk ? 'text-amber-600' : 'text-[#0E9F6E]')}">${isMasuk ? '+' : '-'}${tx.qty} ${tx.unit}</span>
+                    <span class="text-sm font-extrabold ${tx.status === 'REJECTED' ? 'text-slate-400 line-through' : (isMasuk ? 'text-amber-600' : 'text-[#0E9F6E]')}">${isMasuk ? '+' : '-'}${Number(tx.qty)} ${escapeHtml(tx.unit)}</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                    <div class="flex justify-between gap-2"><span class="text-slate-400">Barang</span><span class="font-bold text-slate-900 text-right">${tx.itemName}</span></div>
-                    <div class="flex justify-between gap-2"><span class="text-slate-400">Kategori</span><span class="font-semibold text-slate-700">${tx.category || '-'}</span></div>
-                    <div class="flex justify-between gap-2"><span class="text-slate-400">${isMasuk ? 'Supplier' : 'Pengambil'}</span><span class="font-semibold text-slate-800">${tx.party}</span></div>
-                    <div class="flex justify-between gap-2"><span class="text-slate-400">No. WhatsApp</span><a href="${buildWhatsAppReminderUrl(tx)}" target="_blank" class="font-mono font-bold text-[#0E9F6E] hover:underline"><i class="fa-brands fa-whatsapp"></i> ${displayPhone}</a></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">Barang</span><span class="font-bold text-slate-900 text-right">${escapeHtml(tx.itemName)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">Kategori</span><span class="font-semibold text-slate-700">${escapeHtml(tx.category || '-')}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">${isMasuk ? 'Supplier' : 'Pengambil'}</span><span class="font-semibold text-slate-800">${escapeHtml(tx.party)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">No. WhatsApp</span><a href="${buildWhatsAppReminderUrl(tx)}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-[#0E9F6E] hover:underline"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(displayPhone)}</a></div>
                     <div class="flex justify-between gap-2 pt-1.5 border-t border-slate-200/80"><span class="text-slate-500 font-semibold">Total Nilai</span><span class="font-extrabold text-[#5348E0]">${formatRp(tx.totalPrice)}</span></div>
                 </div>
                 <div>
                     <div class="text-[11px] font-bold text-slate-500 mb-1">Keterangan Pengaju</div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700">${tx.note || '-'}</div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700">${escapeHtml(tx.note || '-')}</div>
                 </div>
-                ${tx.adminNote ? `<div><div class="text-[11px] font-bold ${tx.status === 'REJECTED' ? 'text-rose-600' : 'text-emerald-700'} mb-1">Keterangan Admin</div><div class="p-3 rounded-xl ${tx.status === 'REJECTED' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-emerald-50 border-emerald-200 text-emerald-900'} border font-medium">${tx.adminNote}</div></div>` : ''}
+                ${tx.adminNote ? `<div><div class="text-[11px] font-bold ${tx.status === 'REJECTED' ? 'text-rose-600' : 'text-emerald-700'} mb-1">Keterangan Admin</div><div class="p-3 rounded-xl ${tx.status === 'REJECTED' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-emerald-50 border-emerald-200 text-emerald-900'} border font-medium">${escapeHtml(tx.adminNote)}</div></div>` : ''}
                 <div>
                     <div class="text-[11px] font-bold text-slate-500 mb-1.5">Foto Bukti Barang</div>
-                    ${tx.photo ? `<div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100"><img src="${tx.photo}" alt="Bukti" class="w-full max-h-72 object-contain mx-auto"></div>` : `<div class="p-5 rounded-2xl border border-dashed border-slate-200 text-center text-slate-400 text-[11px]">Tidak ada foto bukti.</div>`}
+                    ${tx.photo ? `<div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100"><img src="${escapeHtml(tx.photo)}" alt="Bukti" class="w-full max-h-72 object-contain mx-auto"></div>` : `<div class="p-5 rounded-2xl border border-dashed border-slate-200 text-center text-slate-400 text-[11px]">Tidak ada foto bukti.</div>`}
                 </div>
             `;
             document.getElementById('tx-detail-modal').classList.remove('hidden');
@@ -1264,7 +1333,7 @@
             const select = document.getElementById('tx-category-filter');
             const cats = Array.from(new Set(state.items.map(i => i.category)));
             select.innerHTML = '<option value="ALL">Semua Kategori</option>' +
-                cats.map(c => `<option value="${c}">${c}</option>`).join('');
+                cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
         }
 
         function renderTxCatalogPicker() {
@@ -1291,12 +1360,12 @@
                     <div class="flex items-center justify-between gap-2 bg-white border ${inCart ? 'border-[#5348E0]/50 bg-indigo-50/30' : 'border-slate-200/80'} rounded-xl px-2.5 py-1.5">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 shrink-0">${item.category}</span>
-                                <span class="text-xs font-bold text-slate-800 truncate">${item.name}</span>
+                                <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 shrink-0">${escapeHtml(item.category)}</span>
+                                <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(item.name)}</span>
                             </div>
-                            <div class="text-[10px] text-slate-500">Stok: <strong class="${item.stock === 0 ? 'text-rose-600' : 'text-slate-700'}">${item.stock} ${item.unit}</strong> • ${formatRp(item.price)}</div>
+                            <div class="text-[10px] text-slate-500">Stok: <strong class="${item.stock === 0 ? 'text-rose-600' : 'text-slate-700'}">${Number(item.stock)} ${escapeHtml(item.unit)}</strong> • ${formatRp(item.price)}</div>
                         </div>
-                        <button type="button" onclick="addToTxCart('${item.id}')" ${outOfStock ? 'disabled' : ''} class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${outOfStock ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : (inCart ? 'bg-[#5348E0] text-white' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200')}">
+                        <button type="button" onclick="addToTxCart('${escapeHtml(item.id)}')" ${outOfStock ? 'disabled' : ''} class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${outOfStock ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : (inCart ? 'bg-[#5348E0] text-white' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200')}">
                             ${outOfStock ? 'Habis' : (inCart ? '+ Tambah' : '+ Pilih')}
                         </button>
                     </div>
@@ -1378,15 +1447,15 @@
                     <div class="p-2.5 rounded-xl bg-white border ${exceeds ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200'} flex items-center justify-between gap-2">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1">
-                                <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-50 text-[#5348E0]">${item.category}</span>
-                                <span class="text-xs font-bold text-slate-900 truncate">${item.name}</span>
+                                <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-50 text-[#5348E0]">${escapeHtml(item.category)}</span>
+                                <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.name)}</span>
                             </div>
-                            <div class="text-[10px] text-slate-500 mt-0.5">Stok: ${item.stock} ${item.unit} • <strong class="text-slate-700">${formatRp(subRp)}</strong></div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">Stok: ${Number(item.stock)} ${escapeHtml(item.unit)} • <strong class="text-slate-700">${formatRp(subRp)}</strong></div>
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" onclick="stepTxCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 font-extrabold text-xs flex items-center justify-center transition"><i class="fa-solid fa-minus"></i></button>
-                            <input type="number" min="1" value="${qty}" onchange="setTxCartQtyDirect('${item.id}', this.value)" class="w-11 text-center text-xs font-extrabold py-1 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5348E0]">
-                            <button type="button" onclick="stepTxCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 font-extrabold text-xs flex items-center justify-center transition"><i class="fa-solid fa-plus"></i></button>
+                            <button type="button" onclick="stepTxCartQty('${escapeHtml(item.id)}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 font-extrabold text-xs flex items-center justify-center transition"><i class="fa-solid fa-minus"></i></button>
+                            <input type="number" min="1" value="${Number(qty)}" onchange="setTxCartQtyDirect('${escapeHtml(item.id)}', this.value)" class="w-11 text-center text-xs font-extrabold py-1 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5348E0]">
+                            <button type="button" onclick="stepTxCartQty('${escapeHtml(item.id)}', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 font-extrabold text-xs flex items-center justify-center transition"><i class="fa-solid fa-plus"></i></button>
                         </div>
                     </div>
                 `;
@@ -1439,6 +1508,8 @@
 
         async function handleTransactionSubmit(e) {
             e.preventDefault();
+            if (isSubmittingTx) return;
+
             const type = document.getElementById('tx-type').value;
             const date = document.getElementById('tx-date').value;
             const party = document.getElementById('tx-party').value.trim();
@@ -1455,6 +1526,10 @@
                 const insufficient = cartEntries.find(e => e.qty > e.item.stock);
                 if (insufficient) { showToast(`Stok ${insufficient.item.name} tidak cukup (sisa ${insufficient.item.stock}).`, 'error'); return; }
             }
+
+            isSubmittingTx = true;
+            const submitBtn = document.getElementById('tx-submit-btn');
+            submitBtn.disabled = true;
 
             const isAuto = !!state.autoApproveDefault;
             const baseTs = Date.now();
@@ -1480,15 +1555,23 @@
             saveState(); txCart = {}; closeFormModal(); refreshUI();
             showToast(`${createdTxs.length} jenis barang disimpan! Menyinkronkan ke Database...`, 'info');
 
+            let failedCount = 0;
             for (const tx of createdTxs) {
                 try {
                     const res = await postToBackend({ action: 'saveTransaction', tx });
                     if (res && res.success && res.data) {
                         state.items = res.data.items; state.transactions = res.data.transactions; saveState();
+                    } else if (APPS_SCRIPT_URL) {
+                        failedCount++;
                     }
-                } catch (err) {}
+                } catch (err) {
+                    failedCount++;
+                }
             }
+            if (failedCount > 0) showToast(`${failedCount} transaksi tersimpan lokal; sinkronisasi ulang nanti.`, 'warning');
             refreshUI();
+            submitBtn.disabled = false;
+            isSubmittingTx = false;
         }
 
         function renderAdminItems() {
@@ -1499,10 +1582,10 @@
             if (!categories.includes(activeCategoryFilter)) activeCategoryFilter = 'ALL';
 
             pillsEl.innerHTML = categories.map(cat => `
-                <button onclick="setAdminCategoryFilter('${cat}')" class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${cat === activeCategoryFilter ? 'bg-[#5348E0] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${cat === 'ALL' ? 'Semua Jenis' : cat}</button>
+                <button type="button" onclick="setAdminCategoryFilter('${escapeHtml(cat)}')" class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${cat === activeCategoryFilter ? 'bg-[#5348E0] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${cat === 'ALL' ? 'Semua Jenis' : escapeHtml(cat)}</button>
             `).join('');
 
-            document.getElementById('admin-total-asset-value').textContent = formatRp(state.items.reduce((s, i) => s + (i.stock * i.price), 0));
+            document.getElementById('admin-total-asset-value').textContent = formatRp(state.items.reduce((s, i) => s + (Number(i.stock || 0) * Number(i.price || 0)), 0));
             const filtered = state.items.filter(item =>
                 (item.name.toLowerCase().includes(search) || item.category.toLowerCase().includes(search)) &&
                 (activeCategoryFilter === 'ALL' || item.category === activeCategoryFilter)
@@ -1512,18 +1595,18 @@
                 <div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(15,23,42,0.03)] border border-slate-200/70 flex items-center justify-between gap-3">
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-[#5348E0]">${item.category}</span>
-                            <span class="text-[11px] font-semibold text-slate-500">${formatRp(item.price)} / ${item.unit}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-[#5348E0]">${escapeHtml(item.category)}</span>
+                            <span class="text-[11px] font-semibold text-slate-500">${formatRp(item.price)} / ${escapeHtml(item.unit)}</span>
                         </div>
-                        <h4 class="text-sm font-bold text-slate-900 mt-1 truncate">${item.name}</h4>
+                        <h4 class="text-sm font-bold text-slate-900 mt-1 truncate">${escapeHtml(item.name)}</h4>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <div class="text-right mr-0.5">
-                            <div class="text-base font-extrabold ${item.stock === 0 ? 'text-rose-600' : 'text-slate-900'}">${item.stock}</div>
-                            <div class="text-[10px] font-semibold text-slate-400">${item.unit}</div>
+                            <div class="text-base font-extrabold ${Number(item.stock) === 0 ? 'text-rose-600' : 'text-slate-900'}">${Number(item.stock)}</div>
+                            <div class="text-[10px] font-semibold text-slate-400">${escapeHtml(item.unit)}</div>
                         </div>
-                        <button onclick="openItemModal('${item.id}')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#5348E0] flex items-center justify-center text-xs transition"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="deleteItem('${item.id}')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 flex items-center justify-center text-xs transition"><i class="fa-solid fa-trash"></i></button>
+                        <button type="button" onclick="openItemModal('${escapeHtml(item.id)}')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-[#5348E0] flex items-center justify-center text-xs transition"><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" onclick="deleteItem('${escapeHtml(item.id)}')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 flex items-center justify-center text-xs transition"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>
             `).join('');
@@ -1564,8 +1647,8 @@
                 name: document.getElementById('edit-item-name').value.trim(),
                 category: document.getElementById('edit-item-category').value.trim(),
                 unit: document.getElementById('edit-item-unit').value.trim(),
-                stock: parseInt(document.getElementById('edit-item-stock').value, 10) || 0,
-                price: parseInt(document.getElementById('edit-item-price').value, 10) || 0
+                stock: Math.max(0, parseInt(document.getElementById('edit-item-stock').value, 10) || 0),
+                price: Math.max(0, parseInt(document.getElementById('edit-item-price').value, 10) || 0)
             };
 
             const idx = state.items.findIndex(i => i.id === itemObj.id);
@@ -1610,28 +1693,28 @@
             container.innerHTML = list.map(tx => {
                 const isMasuk = tx.type === 'MASUK';
                 const item = state.items.find(i => i.id === tx.itemId);
-                const currentStock = item ? item.stock : 0;
-                const enough = isMasuk ? true : currentStock >= tx.qty;
+                const currentStock = item ? Number(item.stock || 0) : 0;
+                const enough = isMasuk ? true : currentStock >= Number(tx.qty || 0);
                 return `
                     <div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(15,23,42,0.04)] border ${isMasuk ? 'border-amber-200' : 'border-emerald-200'} space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${isMasuk ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${isMasuk ? 'MASUK' : 'KELUAR'}</span>
-                                    ${tx.photo ? `<button type="button" onclick="openTxDetailModal('${tx.id}')" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700"><i class="fa-solid fa-image mr-0.5"></i> Foto</button>` : ''}
+                                    ${tx.photo ? `<button type="button" onclick="openTxDetailModal('${escapeHtml(tx.id)}')" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700"><i class="fa-solid fa-image mr-0.5"></i> Foto</button>` : ''}
                                 </div>
-                                <h4 class="text-sm font-bold text-slate-900 mt-1.5">${tx.itemName}</h4>
-                                <div class="text-xs text-slate-500">${tx.party}</div>
+                                <h4 class="text-sm font-bold text-slate-900 mt-1.5">${escapeHtml(tx.itemName)}</h4>
+                                <div class="text-xs text-slate-500">${escapeHtml(tx.party)}</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-base font-extrabold ${isMasuk ? 'text-amber-600' : 'text-[#0E9F6E]'}">${isMasuk ? '+' : '-'}${tx.qty} ${tx.unit}</div>
+                                <div class="text-base font-extrabold ${isMasuk ? 'text-amber-600' : 'text-[#0E9F6E]'}">${isMasuk ? '+' : '-'}${Number(tx.qty)} ${escapeHtml(tx.unit)}</div>
                                 <div class="text-[10px] text-slate-500">Stok: ${currentStock}</div>
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-2">
-                            <button onclick="sendWaReminder('${tx.id}')" class="py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 text-[11px] font-bold"><i class="fa-brands fa-whatsapp"></i> Ingatkan</button>
-                            <button onclick="openCancelTxDialog('${tx.id}')" class="py-2.5 rounded-xl border border-rose-200 bg-rose-50/60 text-rose-600 text-[11px] font-bold"><i class="fa-solid fa-xmark"></i> Cancel</button>
-                            <button onclick="openApproveTxDialog('${tx.id}')" ${!enough ? 'disabled' : ''} class="py-2.5 rounded-xl ${enough ? 'bg-[#0E9F6E] text-white' : 'bg-slate-200 text-slate-400'} text-[11px] font-bold"><i class="fa-solid fa-check"></i> ACC</button>
+                            <button type="button" onclick="sendWaReminder('${escapeHtml(tx.id)}')" class="py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 text-[11px] font-bold"><i class="fa-brands fa-whatsapp"></i> Ingatkan</button>
+                            <button type="button" onclick="openCancelTxDialog('${escapeHtml(tx.id)}')" class="py-2.5 rounded-xl border border-rose-200 bg-rose-50/60 text-rose-600 text-[11px] font-bold"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                            <button type="button" onclick="openApproveTxDialog('${escapeHtml(tx.id)}')" ${!enough ? 'disabled' : ''} class="py-2.5 rounded-xl ${enough ? 'bg-[#0E9F6E] text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'} text-[11px] font-bold"><i class="fa-solid fa-check"></i> ACC</button>
                         </div>
                     </div>
                 `;
@@ -1649,6 +1732,10 @@
                     const txIdx = state.transactions.findIndex(t => t.id === txId);
                     const itemIdx = state.items.findIndex(i => i.id === tx.itemId);
                     if (txIdx !== -1 && itemIdx !== -1) {
+                        if (tx.type === 'KELUAR' && Number(state.items[itemIdx].stock) < Number(tx.qty)) {
+                            showToast('Stok barang tidak mencukupi untuk di-ACC.', 'error');
+                            return;
+                        }
                         state.items[itemIdx].stock += (tx.type === 'MASUK' ? tx.qty : -tx.qty);
                         state.transactions[txIdx].status = tx.type === 'MASUK' ? 'COMPLETED' : 'APPROVED';
                         state.transactions[txIdx].adminNote = adminNote || 'Di-ACC Admin';
@@ -1702,7 +1789,7 @@
             const container = document.getElementById('admin-history-list');
             const keyword = document.getElementById('admin-history-search').value.toLowerCase();
             const filtered = state.transactions.filter(tx => {
-                const match = tx.itemName.toLowerCase().includes(keyword) || tx.party.toLowerCase().includes(keyword);
+                const match = tx.itemName.toLowerCase().includes(keyword) || tx.party.toLowerCase().includes(keyword) || String(tx.phone || '').includes(keyword);
                 if (!match) return false;
                 if (activeHistoryFilter === 'MASUK') return tx.type === 'MASUK' && (tx.status === 'COMPLETED' || tx.status === 'APPROVED');
                 if (activeHistoryFilter === 'KELUAR') return tx.type === 'KELUAR' && tx.status === 'APPROVED';
@@ -1718,27 +1805,19 @@
             container.innerHTML = filtered.map(tx => {
                 const isMasuk = tx.type === 'MASUK';
                 return `
-                    <div onclick="openTxDetailModal('${tx.id}')" class="bg-white rounded-2xl p-3.5 shadow-[0_2px_8px_rgba(15,23,42,0.03)] border border-slate-200/70 flex items-center justify-between gap-2.5 cursor-pointer">
+                    <div onclick="openTxDetailModal('${escapeHtml(tx.id)}')" class="bg-white rounded-2xl p-3.5 shadow-[0_2px_8px_rgba(15,23,42,0.03)] border border-slate-200/70 flex items-center justify-between gap-2.5 cursor-pointer">
                         <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-1.5">${getMiniStatusBadge(tx.status, tx.type)}<span class="text-[10px] text-slate-400">${formatFullDateID(tx.date)}</span></div>
-                            <h4 class="text-xs font-bold text-slate-900 mt-1 truncate">${tx.itemName}</h4>
-                            <div class="text-[11px] text-slate-500 truncate">${tx.party}</div>
+                            <div class="flex items-center gap-1.5">${getMiniStatusBadge(tx.status, tx.type)}<span class="text-[10px] text-slate-400">${escapeHtml(formatFullDateID(tx.date))}</span></div>
+                            <h4 class="text-xs font-bold text-slate-900 mt-1 truncate">${escapeHtml(tx.itemName)}</h4>
+                            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(tx.party)}</div>
                         </div>
                         <div class="text-right shrink-0">
-                            <div class="text-sm font-extrabold ${tx.status === 'REJECTED' ? 'text-slate-400 line-through' : (isMasuk ? 'text-[#D97706]' : 'text-[#0E9F6E]')}">${isMasuk ? '+' : '-'}${tx.qty} ${tx.unit}</div>
+                            <div class="text-sm font-extrabold ${tx.status === 'REJECTED' ? 'text-slate-400 line-through' : (isMasuk ? 'text-[#D97706]' : 'text-[#0E9F6E]')}">${isMasuk ? '+' : '-'}${Number(tx.qty)} ${escapeHtml(tx.unit)}</div>
                             <div class="text-[10px] font-semibold text-slate-500">${formatRp(tx.totalPrice)}</div>
                         </div>
                     </div>
                 `;
             }).join('');
-        }
-
-        function escapeExcelHtml(val) {
-            return String(val ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
         }
 
         function exportToCSV() {
@@ -1861,6 +1940,15 @@
             const cb = confirmConfig.onYes;
             closeConfirmModal();
             if (cb) cb(noteVal);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (!document.getElementById('confirm-modal').classList.contains('hidden')) closeConfirmModal();
+            else if (!document.getElementById('item-modal').classList.contains('hidden')) closeItemModal();
+            else if (!document.getElementById('tx-detail-modal').classList.contains('hidden')) closeTxDetailModal();
+            else if (!document.getElementById('transaction-modal').classList.contains('hidden')) closeFormModal();
+            else if (!document.getElementById('nav-drawer-overlay').classList.contains('hidden')) toggleDrawer(false);
         });
 
         window.addEventListener('DOMContentLoaded', () => {
