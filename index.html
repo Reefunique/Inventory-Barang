@@ -89,8 +89,7 @@
                 </div>
             </div>
 
-            <!-- Tombol Sinkronisasi Cepat -->
-            <button onclick="syncFromGoogleSheet(true)" title="Sinkronkan Data dari Spreadsheet" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center transition shrink-0">
+            <button onclick="syncFromGoogleSheet(true)" title="Sinkronkan Data dari Database" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center transition shrink-0">
                 <i id="sync-icon" class="fa-solid fa-arrows-rotate text-sm"></i>
             </button>
         </div>
@@ -132,7 +131,7 @@
 
             <button onclick="navigateFromDrawer('admin', 'barang')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-[#5348E0] transition">
                 <i class="fa-solid fa-database w-5 text-center text-indigo-600"></i>
-                <span>Data Master Barang</span>
+                <span>Database Barang</span>
             </button>
             <button onclick="navigateFromDrawer('admin', 'konfirmasi')" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition">
                 <span class="flex items-center gap-3">
@@ -148,12 +147,11 @@
         </div>
 
         <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2">
-            <!-- Tombol Install PWA (muncul otomatis jika browser mendukung) -->
             <button id="pwa-install-btn" onclick="installPWA()" class="hidden w-full py-2.5 px-3 bg-[#5348E0] hover:bg-[#4338CA] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
                 <i class="fa-solid fa-download"></i> Install Aplikasi
             </button>
             <button onclick="toggleDrawer(false); exportToCSV()" class="w-full py-2.5 px-3 bg-white border border-slate-200 hover:border-emerald-300 text-emerald-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs transition">
-                <i class="fa-solid fa-file-csv"></i> Download Laporan CSV
+                <i class="fa-solid fa-file-excel"></i> Download Laporan Excel (.xls)
             </button>
         </div>
     </aside>
@@ -279,7 +277,7 @@
                 </div>
                 <div>
                     <h2 class="text-base font-extrabold text-slate-900">Akses Terkunci - Login Admin</h2>
-                    <p class="text-xs text-slate-500 mt-1">Masukkan <strong>PIN 4 Karakter</strong> sesuai sheet <strong>Dataadmin</strong> aktif.</p>
+                    <p class="text-xs text-slate-500 mt-1">Masukkan <strong>PIN 4 Karakter</strong> sesuai <strong>Database</strong> admin aktif.</p>
                 </div>
 
                 <div id="pin-lockout-banner" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 space-y-1">
@@ -322,8 +320,8 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="exportToCSV()" title="Download CSV" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
-                                <i class="fa-solid fa-file-csv"></i> CSV
+                            <button onclick="exportToCSV()" title="Download Excel (.xls)" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
+                                <i class="fa-solid fa-file-excel"></i> XLS
                             </button>
                             <button onclick="lockAdminSession()" title="Kunci Panel Admin" class="px-2.5 py-1.5 bg-slate-100 hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
                                 <i class="fa-solid fa-lock"></i> Kunci
@@ -348,7 +346,7 @@
                     </div>
 
                     <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                        <button onclick="switchAdminSubTab('barang')" id="subtab-btn-barang" class="admin-subtab-btn py-2 px-2 rounded-lg text-xs font-bold bg-white text-[#5348E0] shadow-2xs transition">Data Barang</button>
+                        <button onclick="switchAdminSubTab('barang')" id="subtab-btn-barang" class="admin-subtab-btn py-2 px-2 rounded-lg text-xs font-bold bg-white text-[#5348E0] shadow-2xs transition">Database Barang</button>
                         <button onclick="switchAdminSubTab('konfirmasi')" id="subtab-btn-konfirmasi" class="admin-subtab-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1">
                             <span>Konfirmasi</span>
                             <span id="subtab-pending-badge" class="hidden bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
@@ -429,17 +427,17 @@
         </div>
     </nav>
 
-    <!-- MODAL 1: FORM TRANSAKSI (RINGKAS & 2 KOLOM DI HP) -->
+    <!-- MODAL 1: FORM TRANSAKSI MULTI-BARANG (GAYA CHECKOUT + +/- PER JENIS) -->
     <div id="transaction-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in max-h-[90vh] flex flex-col">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in max-h-[92vh] flex flex-col">
             <div id="tx-modal-header" class="px-4 py-3.5 bg-[#0E9F6E] text-white flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
-                        <i id="tx-modal-icon" class="fa-solid fa-hand-holding text-sm"></i>
+                        <i id="tx-modal-icon" class="fa-solid fa-cart-shopping text-sm"></i>
                     </div>
                     <div>
                         <h3 id="tx-modal-title" class="text-sm font-bold leading-tight">Form Pengambilan Barang</h3>
-                        <p id="tx-modal-subtitle" class="text-[10px] text-white/85">Stok berkurang otomatis atau masuk antrean konfirmasi</p>
+                        <p id="tx-modal-subtitle" class="text-[10px] text-white/85">Pilih banyak jenis/kategori barang lalu atur jumlah + / -</p>
                     </div>
                 </div>
                 <button onclick="closeFormModal()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
@@ -450,73 +448,77 @@
             <form id="tx-form" onsubmit="handleTransactionSubmit(event)" class="p-4 space-y-3 overflow-y-auto">
                 <input type="hidden" id="tx-type" value="KELUAR">
 
-                <!-- Baris 1: Pilih Barang (Full Width agar terbaca jelas) -->
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <label class="text-[11px] font-bold text-slate-700">Pilih Barang <span class="text-rose-500">*</span></label>
-                        <button type="button" id="tx-add-new-item-btn" onclick="openItemModalFromTx()" class="hidden text-[10px] font-bold text-[#D97706] hover:text-[#B45309] bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-lg transition flex items-center gap-1">
-                            <i class="fa-solid fa-plus text-[9px]"></i> Barang Baru
-                        </button>
+                <!-- Katalog Pilih Barang -->
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-700">1. Pilih Jenis &amp; Kategori Barang</span>
+                        <span id="tx-cart-count-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100 text-[#5348E0]">0 dipilih</span>
                     </div>
-                    <select id="tx-item-id" required onchange="updateTxPreview()" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
-                        <option value="">-- Pilih Barang --</option>
-                    </select>
-                    <div id="tx-item-info" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center justify-between text-[11px]">
-                        <span class="text-slate-500">Stok: <strong id="tx-info-stock" class="text-slate-900">0</strong></span>
-                        <span class="text-slate-500">Harga: <strong id="tx-info-price" class="text-[#5348E0]">Rp 0</strong></span>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="tx-category-filter" onchange="renderTxCatalogPicker()" class="w-full px-2.5 py-1.5 text-[11px] font-semibold bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0]">
+                            <option value="ALL">Semua Kategori</option>
+                        </select>
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
+                            <input type="text" id="tx-catalog-search" oninput="renderTxCatalogPicker()" placeholder="Cari barang..." class="w-full pl-7 pr-2 py-1.5 text-[11px] bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0]">
+                        </div>
                     </div>
+
+                    <div id="tx-catalog-list" class="max-h-36 overflow-y-auto space-y-1.5 pr-0.5"></div>
                 </div>
 
-                <!-- Baris 2: Jumlah & Tanggal (2 Kolom) -->
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Jumlah <span class="text-rose-500">*</span></label>
-                        <input type="number" id="tx-qty" min="1" required oninput="updateTxPreview()" placeholder="0" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
+                <!-- Keranjang Checkout: Atur Stok + / - per Jenis Barang -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-[11px] font-bold text-slate-700">2. Daftar Barang Dipilih (+ / - Stok) <span class="text-rose-500">*</span></label>
+                        <button type="button" onclick="clearTxCart()" class="text-[10px] font-semibold text-rose-600 hover:underline">Kosongkan</button>
                     </div>
+                    <div id="tx-cart-list" class="space-y-1.5"></div>
+                </div>
+
+                <!-- Baris Tanggal & Nama/Divisi (2 Kolom) -->
+                <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Tanggal <span class="text-rose-500">*</span></label>
                         <input type="date" id="tx-date" required class="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
                     </div>
-                </div>
-
-                <!-- Baris 3: Nama Pengambil/Supplier & No. WA (2 Kolom) -->
-                <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label id="tx-party-label" class="block text-[11px] font-bold text-slate-700 mb-1 truncate">Nama / Divisi <span class="text-rose-500">*</span></label>
                         <input type="text" id="tx-party" required placeholder="Budi (Produksi)" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
                     </div>
+                </div>
+
+                <!-- Baris No. WA & Keterangan (2 Kolom) -->
+                <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1 truncate">No. WhatsApp <span class="text-rose-500">*</span></label>
                         <div class="relative">
                             <i class="fa-brands fa-whatsapp text-emerald-500 text-xs absolute left-2.5 top-1/2 -translate-y-1/2"></i>
                             <input type="tel" id="tx-phone" required placeholder="62831..." value="6283133772292" class="w-full pl-7 pr-2.5 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
                         </div>
-                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">Awali dgn <strong>62</strong></p>
                     </div>
-                </div>
-
-                <!-- Baris 4: Keterangan & Foto Bukti (2 Kolom) -->
-                <div class="grid grid-cols-2 gap-2.5 items-start">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Keterangan</label>
                         <input type="text" id="tx-note" placeholder="Catatan tambahan..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
                     </div>
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="text-[11px] font-bold text-slate-700">Foto Bukti</label>
-                            <span id="tx-photo-size-badge" class="hidden text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded-full"></span>
-                        </div>
-                        <input type="file" id="tx-photo-input" accept="image/*" capture="environment" onchange="handleTxPhotoUpload(event)" class="hidden">
-                        <button type="button" id="tx-photo-upload-btn" onclick="document.getElementById('tx-photo-input').click()" class="w-full py-2 px-2 border border-dashed border-slate-300 hover:border-[#5348E0] hover:bg-indigo-50/40 rounded-xl text-[11px] font-semibold text-slate-600 flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-solid fa-camera text-xs text-[#5348E0]"></i><span class="truncate">Upload Foto</span>
-                        </button>
-                        <div id="tx-photo-compressing" class="hidden py-2 px-2 rounded-xl bg-indigo-50 text-[#5348E0] text-[10px] font-semibold flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-spinner fa-spin"></i><span>Kompres...</span>
-                        </div>
+                </div>
+
+                <!-- Foto Bukti -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-[11px] font-bold text-slate-700">Foto Bukti <span class="text-[10px] font-normal text-slate-400">(Kompres &amp; Drive)</span></label>
+                        <span id="tx-photo-size-badge" class="hidden text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded-full"></span>
+                    </div>
+                    <input type="file" id="tx-photo-input" accept="image/*" capture="environment" onchange="handleTxPhotoUpload(event)" class="hidden">
+                    <button type="button" id="tx-photo-upload-btn" onclick="document.getElementById('tx-photo-input').click()" class="w-full py-2 px-3 border border-dashed border-slate-300 hover:border-[#5348E0] hover:bg-indigo-50/40 rounded-xl text-[11px] font-semibold text-slate-600 flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-camera text-xs text-[#5348E0]"></i><span>Ambil / Upload Foto Bukti</span>
+                    </button>
+                    <div id="tx-photo-compressing" class="hidden py-2 px-2 rounded-xl bg-indigo-50 text-[#5348E0] text-[10px] font-semibold flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-spinner fa-spin"></i><span>Mengompres foto...</span>
                     </div>
                 </div>
 
-                <!-- Preview Foto (Muncul penuh di bawah jika sudah upload) -->
                 <div id="tx-photo-preview-box" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                     <img id="tx-photo-preview-img" src="" alt="Preview Foto" class="w-full max-h-36 object-cover">
                     <div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between bg-slate-900/75 backdrop-blur-xs text-white px-2.5 py-1 rounded-lg text-[10px]">
@@ -528,14 +530,20 @@
                     </div>
                 </div>
 
-                <!-- Total Nilai Barang -->
-                <div class="px-3 py-2 rounded-xl bg-slate-100 flex items-center justify-between text-xs">
-                    <span class="text-slate-600 font-medium">Total Nilai Barang:</span>
-                    <span id="tx-total-value" class="text-sm font-extrabold text-slate-900">Rp 0</span>
+                <!-- Ringkasan Checkout -->
+                <div class="px-3 py-2.5 rounded-xl bg-slate-100 flex items-center justify-between text-xs">
+                    <div>
+                        <span class="text-slate-600 font-medium">Total Item: </span>
+                        <strong id="tx-total-qty" class="text-slate-900">0 unit</strong>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-slate-600 font-medium">Total Nilai: </span>
+                        <strong id="tx-total-value" class="text-sm font-extrabold text-[#5348E0]">Rp 0</strong>
+                    </div>
                 </div>
 
                 <div id="tx-stock-error" class="hidden p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-medium flex items-center gap-2">
-                    <i class="fa-solid fa-circle-exclamation"></i><span>Jumlah pengambilan melebihi stok tersedia!</span>
+                    <i class="fa-solid fa-circle-exclamation"></i><span id="tx-stock-error-text">Ada barang yang jumlahnya melebihi stok!</span>
                 </div>
 
                 <button type="submit" id="tx-submit-btn" class="w-full py-3 bg-[#0E9F6E] hover:bg-[#0B875D] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-2">
@@ -638,28 +646,22 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        // ==========================================
-        // KONFIGURASI GOOGLE APPS SCRIPT & DEFAULT WA
-        // ==========================================
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyuWrPQo7ecC1mnweE0kSakS1rCj9qPRHLc-C75b-cTqN51ANfSJjxtSOH1Npz94C-irQ/exec'; // <-- Tempelkan URL Web App /exec Anda di sini!
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyuWrPQo7ecC1mnweE0kSakS1rCj9qPRHLc-C75b-cTqN51ANfSJjxtSOH1Npz94C-irQ/exec';
         const DEFAULT_WA_NUMBER = '6283133772292';
 
         const STORAGE_KEY = 'sistem_inventaris_mobile_v4';
         const PIN_LOCK_STORAGE_KEY = 'sistem_inventaris_admin_lock_v1';
         const MAX_PIN_ATTEMPTS = 3;
-        const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 menit
+        const LOCKOUT_DURATION_MS = 5 * 60 * 1000;
 
         let isAdminAuthenticated = false;
         let currentAdminName = 'Admin';
         let lockoutCountdownInterval = null;
         let currentCompressedPhotoBase64 = '';
         let currentCompressedPhotoInfo = '';
-        let returnToMasukModalAfterNewItem = false;
         let deferredInstallPrompt = null;
+        let txCart = {};
 
-        // ==========================================
-        // REGISTRASI PWA & TOMBOL INSTALL
-        // ==========================================
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -677,17 +679,12 @@
             if (!deferredInstallPrompt) return;
             deferredInstallPrompt.prompt();
             const { outcome } = await deferredInstallPrompt.userChoice;
-            if (outcome === 'accepted') {
-                showToast('Aplikasi sedang di-install!', 'success');
-            }
+            if (outcome === 'accepted') showToast('Aplikasi sedang di-install!', 'success');
             deferredInstallPrompt = null;
             const installBtn = document.getElementById('pwa-install-btn');
             if (installBtn) installBtn.classList.add('hidden');
         }
 
-        // ==========================================
-        // API HELPER (SINKRONISASI CEPAT KE SHEET)
-        // ==========================================
         async function postToBackend(payload) {
             if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.trim() === '') return null;
             const res = await fetch(APPS_SCRIPT_URL, {
@@ -700,13 +697,13 @@
 
         async function syncFromGoogleSheet(showNotification = false) {
             if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.trim() === '') {
-                if (showNotification) showToast('URL Apps Script belum diisi (mode lokal aktif).', 'warning');
+                if (showNotification) showToast('URL Database belum diisi (mode lokal aktif).', 'warning');
                 return;
             }
             const icon = document.getElementById('sync-icon');
             const statusText = document.getElementById('header-sync-status');
             if (icon) icon.classList.add('fa-spin');
-            if (statusText) statusText.textContent = 'Menyinkronkan data...';
+            if (statusText) statusText.textContent = 'Menyinkronkan Database...';
 
             try {
                 const res = await fetch(`${APPS_SCRIPT_URL}?action=getAllData&t=${Date.now()}`);
@@ -717,10 +714,10 @@
                     state.transactions = Array.isArray(data.transactions) ? data.transactions : [];
                     saveState();
                     refreshUI();
-                    if (showNotification) showToast('Data berhasil disinkronkan dari Spreadsheet!', 'success');
+                    if (showNotification) showToast('Data berhasil disinkronkan dari Database!', 'success');
                 }
             } catch (err) {
-                if (showNotification) showToast('Gagal sinkronisasi dengan Spreadsheet.', 'error');
+                if (showNotification) showToast('Gagal sinkronisasi dengan Database.', 'error');
             } finally {
                 if (icon) icon.classList.remove('fa-spin');
                 if (statusText) statusText.textContent = 'Pemasukan & Pengambilan Barang';
@@ -791,9 +788,7 @@
             }
         }
 
-        function formatRp(val) {
-            return 'Rp ' + Number(val || 0).toLocaleString('id-ID');
-        }
+        function formatRp(val) { return 'Rp ' + Number(val || 0).toLocaleString('id-ID'); }
 
         function formatShortDate(dateStr) {
             if (!dateStr) return '-';
@@ -835,9 +830,6 @@
             }, 2800);
         }
 
-        // ==========================================
-        // ADMIN PIN AUTHENTICATION & LOCKOUT 5 MENIT
-        // ==========================================
         function getPinLockState() {
             try {
                 const raw = localStorage.getItem(PIN_LOCK_STORAGE_KEY);
@@ -878,8 +870,7 @@
 
             if (lockData.lockedUntil && lockData.lockedUntil > now) {
                 banner.classList.remove('hidden');
-                input.disabled = true;
-                input.value = '';
+                input.disabled = true; input.value = '';
                 btn.disabled = true;
                 btn.className = 'w-full py-3.5 bg-slate-300 text-slate-500 text-sm font-bold rounded-2xl cursor-not-allowed flex items-center justify-center gap-2';
                 gateIcon.className = 'fa-solid fa-user-lock text-rose-500';
@@ -903,12 +894,9 @@
                 updateCountdown();
                 lockoutCountdownInterval = setInterval(updateCountdown, 1000);
             } else {
-                if (lockData.lockedUntil && lockData.lockedUntil <= now) {
-                    savePinLockState({ failedAttempts: 0, lockedUntil: 0 });
-                }
+                if (lockData.lockedUntil && lockData.lockedUntil <= now) savePinLockState({ failedAttempts: 0, lockedUntil: 0 });
                 banner.classList.add('hidden');
-                input.disabled = false;
-                btn.disabled = false;
+                input.disabled = false; btn.disabled = false;
                 btn.className = 'w-full py-3.5 bg-[#5348E0] hover:bg-[#4338CA] active:scale-[0.99] text-white text-sm font-bold rounded-2xl shadow-sm transition flex items-center justify-center gap-2';
                 gateIcon.className = 'fa-solid fa-lock';
             }
@@ -917,26 +905,16 @@
         function togglePinVisibility() {
             const input = document.getElementById('admin-pin-input');
             const icon = document.getElementById('pin-eye-icon');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.className = 'fa-solid fa-eye-slash text-sm';
-            } else {
-                input.type = 'password';
-                icon.className = 'fa-solid fa-eye text-sm';
-            }
+            if (input.type === 'password') { input.type = 'text'; icon.className = 'fa-solid fa-eye-slash text-sm'; }
+            else { input.type = 'password'; icon.className = 'fa-solid fa-eye text-sm'; }
         }
 
-        function clearPinError() {
-            document.getElementById('pin-error-msg').classList.add('hidden');
-        }
+        function clearPinError() { document.getElementById('pin-error-msg').classList.add('hidden'); }
 
         async function verifyPinWithSheetBackend(pin) {
             if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.trim() !== '') {
                 const data = await postToBackend({ action: 'verifyAdminPin', pin });
-                if (data && data.valid === true) {
-                    currentAdminName = data.adminName || 'Admin';
-                    return true;
-                }
+                if (data && data.valid === true) { currentAdminName = data.adminName || 'Admin'; return true; }
                 return false;
             }
             await new Promise(r => setTimeout(r, 200));
@@ -946,90 +924,53 @@
         async function handleVerifyAdminPin(e) {
             e.preventDefault();
             const lockData = getPinLockState();
-            if (lockData.lockedUntil && lockData.lockedUntil > Date.now()) {
-                checkPinLockoutStatus();
-                return;
-            }
+            if (lockData.lockedUntil && lockData.lockedUntil > Date.now()) { checkPinLockoutStatus(); return; }
             const input = document.getElementById('admin-pin-input');
             const btn = document.getElementById('admin-pin-submit-btn');
             const errEl = document.getElementById('pin-error-msg');
             const pinValue = input.value.trim();
 
-            if (pinValue.length !== 4) {
-                errEl.textContent = 'PIN harus terdiri dari 4 karakter.';
-                errEl.classList.remove('hidden');
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa PIN...';
+            if (pinValue.length !== 4) { errEl.textContent = 'PIN harus terdiri dari 4 karakter.'; errEl.classList.remove('hidden'); return; }
+            btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa PIN...';
 
             try {
                 const isValid = await verifyPinWithSheetBackend(pinValue);
                 if (isValid) {
                     savePinLockState({ failedAttempts: 0, lockedUntil: 0 });
-                    isAdminAuthenticated = true;
-                    input.value = '';
-                    errEl.classList.add('hidden');
-                    renderAdminGateState();
-                    refreshUI();
+                    isAdminAuthenticated = true; input.value = ''; errEl.classList.add('hidden');
+                    renderAdminGateState(); refreshUI();
                     showToast(`Login Admin berhasil (${currentAdminName})!`, 'success');
                 } else {
                     const attempts = (lockData.failedAttempts || 0) + 1;
                     if (attempts >= MAX_PIN_ATTEMPTS) {
                         savePinLockState({ failedAttempts: attempts, lockedUntil: Date.now() + LOCKOUT_DURATION_MS });
-                        checkPinLockoutStatus();
-                        showToast('Gagal 3 kali! Akses terkunci selama 5 menit.', 'error');
+                        checkPinLockoutStatus(); showToast('Gagal 3 kali! Akses terkunci selama 5 menit.', 'error');
                     } else {
                         savePinLockState({ failedAttempts: attempts, lockedUntil: 0 });
-                        errEl.textContent = `PIN tidak sesuai atau status nonaktif! Sisa percobaan: ${MAX_PIN_ATTEMPTS - attempts} kali.`;
-                        errEl.classList.remove('hidden');
-                        input.value = '';
-                        input.focus();
+                        errEl.textContent = `PIN salah! Sisa percobaan: ${MAX_PIN_ATTEMPTS - attempts} kali.`;
+                        errEl.classList.remove('hidden'); input.value = ''; input.focus();
                     }
                 }
             } catch (err) {
-                errEl.textContent = 'Gagal terhubung ke server Sheet. Periksa koneksi internet.';
-                errEl.classList.remove('hidden');
+                errEl.textContent = 'Gagal terhubung ke Database.'; errEl.classList.remove('hidden');
             } finally {
                 if (!isAdminAuthenticated && !(getPinLockState().lockedUntil > Date.now())) {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-solid fa-unlock-keyhole"></i> Masuk Panel Admin';
+                    btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-unlock-keyhole"></i> Masuk Panel Admin';
                 }
             }
         }
 
-        function lockAdminSession() {
-            isAdminAuthenticated = false;
-            renderAdminGateState();
-            showToast('Panel Admin dikunci.', 'info');
-        }
+        function lockAdminSession() { isAdminAuthenticated = false; renderAdminGateState(); showToast('Panel Admin dikunci.', 'info'); }
+        function exitAdminPanel() { isAdminAuthenticated = false; switchMainView('beranda'); showToast('Keluar dari Panel Kontrol Admin.', 'info'); }
 
-        function exitAdminPanel() {
-            isAdminAuthenticated = false;
-            switchMainView('beranda');
-            showToast('Keluar dari Panel Kontrol Admin.', 'info');
-        }
-
-        // ==========================================
-        // NAVIGATION & DRAWER
-        // ==========================================
         function toggleDrawer(open) {
             const overlay = document.getElementById('nav-drawer-overlay');
             const drawer = document.getElementById('nav-drawer');
-            if (open) {
-                overlay.classList.remove('hidden');
-                setTimeout(() => drawer.classList.remove('-translate-x-full'), 10);
-            } else {
-                drawer.classList.add('-translate-x-full');
-                setTimeout(() => overlay.classList.add('hidden'), 220);
-            }
+            if (open) { overlay.classList.remove('hidden'); setTimeout(() => drawer.classList.remove('-translate-x-full'), 10); }
+            else { drawer.classList.add('-translate-x-full'); setTimeout(() => overlay.classList.add('hidden'), 220); }
         }
 
-        function navigateFromDrawer(mainView, adminSubTab = null) {
-            toggleDrawer(false);
-            switchMainView(mainView, adminSubTab);
-        }
+        function navigateFromDrawer(mainView, adminSubTab = null) { toggleDrawer(false); switchMainView(mainView, adminSubTab); }
 
         function switchMainView(view, adminSubTab = null, historyFilter = null) {
             const vBeranda = document.getElementById('view-beranda');
@@ -1038,13 +979,11 @@
             const bAdmin = document.getElementById('bottom-nav-admin');
 
             if (view === 'beranda') {
-                vBeranda.classList.remove('hidden');
-                vAdmin.classList.add('hidden');
+                vBeranda.classList.remove('hidden'); vAdmin.classList.add('hidden');
                 bBeranda.className = 'flex flex-col items-center justify-center gap-0.5 text-[#5348E0] transition active:scale-95';
                 bAdmin.className = 'relative flex flex-col items-center justify-center gap-0.5 text-[#9CA3AF] hover:text-slate-600 transition active:scale-95';
             } else {
-                vBeranda.classList.add('hidden');
-                vAdmin.classList.remove('hidden');
+                vBeranda.classList.add('hidden'); vAdmin.classList.remove('hidden');
                 bAdmin.className = 'relative flex flex-col items-center justify-center gap-0.5 text-[#5348E0] transition active:scale-95';
                 bBeranda.className = 'flex flex-col items-center justify-center gap-0.5 text-[#9CA3AF] hover:text-slate-600 transition active:scale-95';
                 renderAdminGateState();
@@ -1084,12 +1023,8 @@
             ['bottom-nav-badge', 'subtab-pending-badge', 'drawer-pending-badge'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
-                if (pendingCount > 0) {
-                    el.textContent = pendingCount;
-                    el.classList.remove('hidden');
-                } else {
-                    el.classList.add('hidden');
-                }
+                if (pendingCount > 0) { el.textContent = pendingCount; el.classList.remove('hidden'); }
+                else el.classList.add('hidden');
             });
             const cardDot = document.getElementById('card-pending-dot');
             if (cardDot) pendingCount > 0 ? cardDot.classList.remove('hidden') : cardDot.classList.add('hidden');
@@ -1100,37 +1035,23 @@
                 toggleEl.checked = !!state.autoApproveDefault;
                 descEl.textContent = state.autoApproveDefault
                     ? 'Aktif: Pemasukan & pengambilan langsung memperbarui stok tanpa antre.'
-                    : 'Nonaktif: Semua pemasukan & pengambilan menunggu konfirmasi ACC / Cancel Admin.';
+                    : 'Nonaktif: Semua pemasukan & pengambilan menunggu konfirmasi Admin.';
             }
         }
 
         async function handleToggleAutoApprove() {
             state.autoApproveDefault = document.getElementById('toggle-auto-approve').checked;
-            saveState();
-            updateBadgesAndSettings();
-            showToast(
-                state.autoApproveDefault ? 'Mode Proses Stok Otomatis diaktifkan.' : 'Mode Menunggu Konfirmasi Admin diaktifkan.',
-                'info'
-            );
-            try {
-                await postToBackend({ action: 'toggleAutoApprove', autoApproveDefault: state.autoApproveDefault });
-            } catch (e) {}
+            saveState(); updateBadgesAndSettings();
+            showToast(state.autoApproveDefault ? 'Mode Proses Stok Otomatis diaktifkan.' : 'Mode Menunggu Konfirmasi Admin diaktifkan.', 'info');
+            try { await postToBackend({ action: 'toggleAutoApprove', autoApproveDefault: state.autoApproveDefault }); } catch (e) {}
         }
 
         function renderBerandaStats() {
             const totalStok = state.items.reduce((sum, i) => sum + Number(i.stock), 0);
-            const totalMasukUnit = state.transactions
-                .filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED'))
-                .reduce((sum, t) => sum + Number(t.qty), 0);
-            const totalMasukRp = state.transactions
-                .filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED'))
-                .reduce((sum, t) => sum + Number(t.totalPrice), 0);
-            const totalKeluarUnit = state.transactions
-                .filter(t => t.type === 'KELUAR' && t.status === 'APPROVED')
-                .reduce((sum, t) => sum + Number(t.qty), 0);
-            const totalKeluarRp = state.transactions
-                .filter(t => t.type === 'KELUAR' && t.status === 'APPROVED')
-                .reduce((sum, t) => sum + Number(t.totalPrice), 0);
+            const totalMasukUnit = state.transactions.filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((sum, t) => sum + Number(t.qty), 0);
+            const totalMasukRp = state.transactions.filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((sum, t) => sum + Number(t.totalPrice), 0);
+            const totalKeluarUnit = state.transactions.filter(t => t.type === 'KELUAR' && t.status === 'APPROVED').reduce((sum, t) => sum + Number(t.qty), 0);
+            const totalKeluarRp = state.transactions.filter(t => t.type === 'KELUAR' && t.status === 'APPROVED').reduce((sum, t) => sum + Number(t.totalPrice), 0);
             const pendingCount = state.transactions.filter(t => t.status === 'PENDING').length;
 
             document.getElementById('card-stok-tersedia').textContent = totalStok;
@@ -1163,12 +1084,8 @@
             if (dates.length === 0) dates = [today];
 
             const labels = dates.map(d => formatShortDate(d));
-            const masukSeries = dates.map(d =>
-                filteredTx.filter(t => t.date === d && t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((s, t) => s + Number(t.qty), 0)
-            );
-            const keluarSeries = dates.map(d =>
-                filteredTx.filter(t => t.date === d && t.type === 'KELUAR' && t.status === 'APPROVED').reduce((s, t) => s + Number(t.qty), 0)
-            );
+            const masukSeries = dates.map(d => filteredTx.filter(t => t.date === d && t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((s, t) => s + Number(t.qty), 0));
+            const keluarSeries = dates.map(d => filteredTx.filter(t => t.date === d && t.type === 'KELUAR' && t.status === 'APPROVED')).reduce((s, t) => s + Number(t.qty), 0));
 
             if (activityChart) activityChart.destroy();
             activityChart = new Chart(ctx, {
@@ -1181,9 +1098,7 @@
                     ]
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
+                    responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
                     scales: {
                         y: { beginAtZero: true, border: { display: false }, grid: { color: '#E2E8F0' }, ticks: { precision: 0, font: { size: 11, family: 'Inter' }, color: '#64748B' } },
                         x: { grid: { color: '#F1F5F9' }, ticks: { font: { size: 11, family: 'Inter', weight: '600' }, color: '#475569' } }
@@ -1198,9 +1113,8 @@
             const pendingContainer = document.getElementById('beranda-pending-list');
             document.getElementById('beranda-pending-total').textContent = pendingList.length;
 
-            if (pendingList.length === 0) {
-                pendingSec.classList.add('hidden');
-            } else {
+            if (pendingList.length === 0) pendingSec.classList.add('hidden');
+            else {
                 pendingSec.classList.remove('hidden');
                 pendingContainer.innerHTML = pendingList.slice(0, 4).map(tx => {
                     const isMasuk = tx.type === 'MASUK';
@@ -1210,7 +1124,6 @@
                                 <div class="flex items-center gap-1.5">
                                     <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded ${isMasuk ? 'bg-amber-200/80 text-amber-900' : 'bg-emerald-100 text-emerald-800'}">${isMasuk ? 'MASUK' : 'KELUAR'}</span>
                                     <span class="text-xs font-bold text-slate-800 truncate">${tx.itemName} (${tx.qty} ${tx.unit})</span>
-                                    ${tx.photo ? '<i class="fa-solid fa-image text-[10px] text-[#5348E0]"></i>' : ''}
                                 </div>
                                 <div class="text-[11px] text-slate-500 truncate mt-0.5">${tx.party} • ${formatFullDateID(tx.date)}</div>
                             </div>
@@ -1222,24 +1135,16 @@
 
             const recentContainer = document.getElementById('beranda-recent-list');
             const recentTx = [...state.transactions].sort((a, b) => b.timestamp - a.timestamp).slice(0, 5);
-            if (recentTx.length === 0) {
-                recentContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada transaksi.</p>`;
-                return;
-            }
+            if (recentTx.length === 0) { recentContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada transaksi.</p>`; return; }
             recentContainer.innerHTML = recentTx.map(tx => {
                 const isMasuk = tx.type === 'MASUK';
                 const iconBg = isMasuk ? 'bg-amber-50 text-amber-600 border-amber-200' : (tx.status === 'PENDING' ? 'bg-purple-50 text-[#5348E0] border-purple-200' : 'bg-emerald-50 text-[#0E9F6E] border-emerald-200');
                 return `
                     <div onclick="openTxDetailModal('${tx.id}')" class="py-2.5 px-1.5 -mx-1.5 rounded-xl hover:bg-slate-50 flex items-center justify-between gap-2.5 cursor-pointer transition">
                         <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                            <div class="w-8 h-8 rounded-xl border ${iconBg} flex items-center justify-center shrink-0 text-xs">
-                                <i class="fa-solid ${isMasuk ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
-                            </div>
+                            <div class="w-8 h-8 rounded-xl border ${iconBg} flex items-center justify-center shrink-0 text-xs"><i class="fa-solid ${isMasuk ? 'fa-arrow-down' : 'fa-arrow-up'}"></i></div>
                             <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-xs font-bold text-slate-800 truncate">${tx.itemName}</span>
-                                    ${tx.photo ? '<i class="fa-solid fa-camera text-[10px] text-slate-400 shrink-0"></i>' : ''}
-                                </div>
+                                <div class="flex items-center gap-1.5"><span class="text-xs font-bold text-slate-800 truncate">${tx.itemName}</span></div>
                                 <div class="text-[10px] text-slate-400 truncate">${tx.party} • ${formatFullDateID(tx.date)}</div>
                             </div>
                         </div>
@@ -1248,9 +1153,7 @@
                                 <div class="text-xs font-extrabold ${tx.status === 'REJECTED' ? 'text-slate-400 line-through' : (isMasuk ? 'text-amber-600' : 'text-[#0E9F6E]')}">${isMasuk ? '+' : '-'}${tx.qty} ${tx.unit}</div>
                                 <div>${getMiniStatusBadge(tx.status, tx.type)}</div>
                             </div>
-                            <button type="button" onclick="event.stopPropagation(); openTxDetailModal('${tx.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-[#5348E0] text-[#5348E0] hover:text-white text-[11px] font-bold transition flex items-center gap-1">
-                                <i class="fa-solid fa-eye text-[10px]"></i><span>Lihat</span>
-                            </button>
+                            <button type="button" onclick="event.stopPropagation(); openTxDetailModal('${tx.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-[#5348E0] text-[#5348E0] hover:text-white text-[11px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-eye text-[10px]"></i><span>Lihat</span></button>
                         </div>
                     </div>
                 `;
@@ -1271,14 +1174,13 @@
             const displayPhone = normalizePhoneWA(tx.phone || DEFAULT_WA_NUMBER);
             document.getElementById('detail-tx-id').textContent = `${tx.id} • ${formatFullDateID(tx.date)}`;
             document.getElementById('detail-wa-btn').onclick = () => sendWaReminder(tx.id);
-
             document.getElementById('tx-detail-body').innerHTML = `
                 <div class="flex items-center justify-between">
                     ${getMiniStatusBadge(tx.status, tx.type)}
                     <span class="text-sm font-extrabold ${tx.status === 'REJECTED' ? 'text-slate-400 line-through' : (isMasuk ? 'text-amber-600' : 'text-[#0E9F6E]')}">${isMasuk ? '+' : '-'}${tx.qty} ${tx.unit}</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                    <div class="flex justify-between gap-2"><span class="text-slate-400">Nama Barang</span><span class="font-bold text-slate-900">${tx.itemName}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">Barang</span><span class="font-bold text-slate-900 text-right">${tx.itemName}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-slate-400">Kategori</span><span class="font-semibold text-slate-700">${tx.category || '-'}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-slate-400">${isMasuk ? 'Supplier' : 'Pengambil'}</span><span class="font-semibold text-slate-800">${tx.party}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-slate-400">No. WhatsApp</span><a href="${buildWhatsAppReminderUrl(tx)}" target="_blank" class="font-mono font-bold text-[#0E9F6E] hover:underline"><i class="fa-brands fa-whatsapp"></i> ${displayPhone}</a></div>
@@ -1297,13 +1199,8 @@
             document.getElementById('tx-detail-modal').classList.remove('hidden');
         }
 
-        function closeTxDetailModal() {
-            document.getElementById('tx-detail-modal').classList.add('hidden');
-        }
+        function closeTxDetailModal() { document.getElementById('tx-detail-modal').classList.add('hidden'); }
 
-        // ==========================================
-        // KOMPRESI FOTO OTOMATIS
-        // ==========================================
         function compressImageFile(file, maxWidth = 900, quality = 0.72) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1347,8 +1244,7 @@
                 document.getElementById('tx-photo-preview-img').src = result.dataUrl;
                 document.getElementById('tx-photo-info-text').textContent = `Terkompresi (${currentCompressedPhotoInfo})`;
                 const badge = document.getElementById('tx-photo-size-badge');
-                badge.textContent = `${result.compressedKB} KB`;
-                badge.classList.remove('hidden');
+                badge.textContent = `${result.compressedKB} KB`; badge.classList.remove('hidden');
                 loadingEl.classList.add('hidden'); uploadBtn.classList.remove('hidden'); previewBox.classList.remove('hidden');
             } catch (err) {
                 loadingEl.classList.add('hidden'); uploadBtn.classList.remove('hidden');
@@ -1364,30 +1260,158 @@
             document.getElementById('tx-photo-upload-btn').classList.remove('hidden');
         }
 
-        // ==========================================
-        // FORM TRANSAKSI (+ SIMPAN KE SHEET & DRIVE)
-        // ==========================================
-        function populateTxItemSelect(selectedId = '') {
-            const select = document.getElementById('tx-item-id');
-            select.innerHTML = '<option value="">-- Pilih Barang --</option>';
-            state.items.forEach(item => {
-                select.innerHTML += `<option value="${item.id}" ${item.id === selectedId ? 'selected' : ''}>${item.name} (${item.category}) - Stok: ${item.stock} ${item.unit}</option>`;
-            });
-            updateTxPreview();
+        function populateTxCategorySelect() {
+            const select = document.getElementById('tx-category-filter');
+            const cats = Array.from(new Set(state.items.map(i => i.category)));
+            select.innerHTML = '<option value="ALL">Semua Kategori</option>' +
+                cats.map(c => `<option value="${c}">${c}</option>`).join('');
         }
 
-        function openFormModal(type, preselectItemId = '') {
+        function renderTxCatalogPicker() {
+            const type = document.getElementById('tx-type').value;
+            const cat = document.getElementById('tx-category-filter').value;
+            const q = (document.getElementById('tx-catalog-search').value || '').toLowerCase().trim();
+            const listEl = document.getElementById('tx-catalog-list');
+
+            const filtered = state.items.filter(item => {
+                const matchCat = cat === 'ALL' || item.category === cat;
+                const matchQ = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="text-[11px] text-slate-400 text-center py-3">Barang tidak ditemukan.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(item => {
+                const inCart = (txCart[item.id] || 0) > 0;
+                const outOfStock = type === 'KELUAR' && item.stock <= 0;
+                return `
+                    <div class="flex items-center justify-between gap-2 bg-white border ${inCart ? 'border-[#5348E0]/50 bg-indigo-50/30' : 'border-slate-200/80'} rounded-xl px-2.5 py-1.5">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 shrink-0">${item.category}</span>
+                                <span class="text-xs font-bold text-slate-800 truncate">${item.name}</span>
+                            </div>
+                            <div class="text-[10px] text-slate-500">Stok: <strong class="${item.stock === 0 ? 'text-rose-600' : 'text-slate-700'}">${item.stock} ${item.unit}</strong> • ${formatRp(item.price)}</div>
+                        </div>
+                        <button type="button" onclick="addToTxCart('${item.id}')" ${outOfStock ? 'disabled' : ''} class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${outOfStock ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : (inCart ? 'bg-[#5348E0] text-white' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200')}">
+                            ${outOfStock ? 'Habis' : (inCart ? '+ Tambah' : '+ Pilih')}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addToTxCart(itemId) {
+            const type = document.getElementById('tx-type').value;
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+            const current = txCart[itemId] || 0;
+            if (type === 'KELUAR' && current >= item.stock) {
+                showToast(`Stok ${item.name} hanya ${item.stock} ${item.unit}.`, 'warning');
+                return;
+            }
+            txCart[itemId] = current + 1;
+            renderTxCatalogPicker();
+            renderTxCart();
+        }
+
+        function stepTxCartQty(itemId, delta) {
+            const type = document.getElementById('tx-type').value;
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+            const next = (txCart[itemId] || 0) + delta;
+            if (next <= 0) delete txCart[itemId];
+            else if (type === 'KELUAR' && next > item.stock) {
+                showToast(`Maksimal stok ${item.name} adalah ${item.stock} ${item.unit}.`, 'warning');
+                return;
+            } else txCart[itemId] = next;
+            renderTxCatalogPicker();
+            renderTxCart();
+        }
+
+        function setTxCartQtyDirect(itemId, val) {
+            const type = document.getElementById('tx-type').value;
+            const item = state.items.find(i => i.id === itemId);
+            if (!item) return;
+            const num = parseInt(val, 10);
+            if (isNaN(num) || num <= 0) delete txCart[itemId];
+            else txCart[itemId] = type === 'KELUAR' ? Math.min(num, item.stock) : num;
+            renderTxCatalogPicker();
+            renderTxCart();
+        }
+
+        function clearTxCart() {
+            txCart = {};
+            renderTxCatalogPicker();
+            renderTxCart();
+        }
+
+        function renderTxCart() {
+            const type = document.getElementById('tx-type').value;
+            const cartEl = document.getElementById('tx-cart-list');
+            const entries = Object.entries(txCart)
+                .map(([id, qty]) => ({ item: state.items.find(i => i.id === id), qty }))
+                .filter(e => e.item && e.qty > 0);
+
+            document.getElementById('tx-cart-count-badge').textContent = `${entries.length} jenis dipilih`;
+
+            if (entries.length === 0) {
+                cartEl.innerHTML = `<div class="p-3 rounded-xl border border-dashed border-slate-200 text-center text-[11px] text-slate-400">Belum ada barang di keranjang. Klik <strong>+ Pilih</strong> pada daftar di atas.</div>`;
+                document.getElementById('tx-total-qty').textContent = '0 unit';
+                document.getElementById('tx-total-value').textContent = 'Rp 0';
+                document.getElementById('tx-stock-error').classList.add('hidden');
+                return;
+            }
+
+            let totalQty = 0, totalRp = 0, hasStockIssue = false;
+
+            cartEl.innerHTML = entries.map(({ item, qty }) => {
+                const subRp = item.price * qty;
+                totalQty += qty; totalRp += subRp;
+                const exceeds = type === 'KELUAR' && qty > item.stock;
+                if (exceeds) hasStockIssue = true;
+
+                return `
+                    <div class="p-2.5 rounded-xl bg-white border ${exceeds ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200'} flex items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1">
+                                <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-50 text-[#5348E0]">${item.category}</span>
+                                <span class="text-xs font-bold text-slate-900 truncate">${item.name}</span>
+                            </div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">Stok: ${item.stock} ${item.unit} • <strong class="text-slate-700">${formatRp(subRp)}</strong></div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="stepTxCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 font-extrabold text-xs flex items-center justify-center transition"><i class="fa-solid fa-minus"></i></button>
+                            <input type="number" min="1" value="${qty}" onchange="setTxCartQtyDirect('${item.id}', this.value)" class="w-11 text-center text-xs font-extrabold py-1 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5348E0]">
+                            <button type="button" onclick="stepTxCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 font-extrabold text-xs flex items-center justify-center transition"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('tx-total-qty').textContent = `${totalQty} unit`;
+            document.getElementById('tx-total-value').textContent = formatRp(totalRp);
+            const errBox = document.getElementById('tx-stock-error');
+            if (hasStockIssue) errBox.classList.remove('hidden');
+            else errBox.classList.add('hidden');
+        }
+
+        function openFormModal(type) {
             document.getElementById('tx-form').reset();
             removeTxPhoto();
+            txCart = {};
             document.getElementById('tx-type').value = type;
             document.getElementById('tx-date').value = getOffsetDate(0);
             document.getElementById('tx-phone').value = DEFAULT_WA_NUMBER;
-            populateTxItemSelect(preselectItemId);
+            document.getElementById('tx-catalog-search').value = '';
+            populateTxCategorySelect();
 
             const isAuto = !!state.autoApproveDefault;
             const header = document.getElementById('tx-modal-header');
             const title = document.getElementById('tx-modal-title');
-            const addBtn = document.getElementById('tx-add-new-item-btn');
             const btn = document.getElementById('tx-submit-btn');
 
             if (type === 'KELUAR') {
@@ -1395,7 +1419,6 @@
                 title.textContent = 'Form Pengambilan Barang';
                 document.getElementById('tx-party-label').innerHTML = 'Nama / Divisi <span class="text-rose-500">*</span>';
                 document.getElementById('tx-party').placeholder = 'Budi (Produksi)';
-                addBtn.classList.add('hidden');
                 btn.className = `w-full py-3 ${isAuto ? 'bg-[#0E9F6E]' : 'bg-[#5348E0]'} text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-2`;
                 btn.innerHTML = isAuto ? '<i class="fa-solid fa-circle-check"></i> Simpan Pengambilan Barang' : '<i class="fa-solid fa-paper-plane"></i> Ajukan Pengambilan Barang';
             } else {
@@ -1403,107 +1426,71 @@
                 title.textContent = 'Form Pemasukan Barang';
                 document.getElementById('tx-party-label').innerHTML = 'Supplier / Sumber <span class="text-rose-500">*</span>';
                 document.getElementById('tx-party').placeholder = 'Nama Supplier / Toko';
-                addBtn.classList.remove('hidden');
                 btn.className = `w-full py-3 ${isAuto ? 'bg-[#D97706]' : 'bg-[#5348E0]'} text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-2`;
                 btn.innerHTML = isAuto ? '<i class="fa-solid fa-circle-check"></i> Simpan Pemasukan Barang' : '<i class="fa-solid fa-paper-plane"></i> Ajukan Pemasukan Barang';
             }
+
+            renderTxCatalogPicker();
+            renderTxCart();
             document.getElementById('transaction-modal').classList.remove('hidden');
         }
 
-        function openItemModalFromTx() {
-            returnToMasukModalAfterNewItem = true;
-            closeFormModal();
-            openItemModal();
-        }
-
-        function closeFormModal() {
-            document.getElementById('transaction-modal').classList.add('hidden');
-        }
-
-        function updateTxPreview() {
-            const type = document.getElementById('tx-type').value;
-            const itemId = document.getElementById('tx-item-id').value;
-            const qty = parseInt(document.getElementById('tx-qty').value, 10) || 0;
-            const infoBox = document.getElementById('tx-item-info');
-            const errBox = document.getElementById('tx-stock-error');
-            if (!itemId) { infoBox.classList.add('hidden'); errBox.classList.add('hidden'); document.getElementById('tx-total-value').textContent = 'Rp 0'; return; }
-            const item = state.items.find(i => i.id === itemId);
-            if (!item) return;
-            infoBox.classList.remove('hidden');
-            document.getElementById('tx-info-stock').textContent = `${item.stock} ${item.unit}`;
-            document.getElementById('tx-info-price').textContent = formatRp(item.price);
-            document.getElementById('tx-total-value').textContent = formatRp(qty * item.price);
-            if (type === 'KELUAR' && qty > item.stock) errBox.classList.remove('hidden');
-            else errBox.classList.add('hidden');
-        }
+        function closeFormModal() { document.getElementById('transaction-modal').classList.add('hidden'); }
 
         async function handleTransactionSubmit(e) {
             e.preventDefault();
             const type = document.getElementById('tx-type').value;
-            const itemId = document.getElementById('tx-item-id').value;
-            const qty = parseInt(document.getElementById('tx-qty').value, 10);
             const date = document.getElementById('tx-date').value;
             const party = document.getElementById('tx-party').value.trim();
             const phone = normalizePhoneWA(document.getElementById('tx-phone').value.trim());
             const note = document.getElementById('tx-note').value.trim();
 
-            const itemIdx = state.items.findIndex(i => i.id === itemId);
-            if (itemIdx === -1 || qty <= 0) return;
-            const item = state.items[itemIdx];
+            const cartEntries = Object.entries(txCart)
+                .map(([id, qty]) => ({ item: state.items.find(i => i.id === id), qty: parseInt(qty, 10) || 0 }))
+                .filter(e => e.item && e.qty > 0);
+
+            if (cartEntries.length === 0) { showToast('Pilih minimal 1 barang terlebih dahulu.', 'error'); return; }
+
+            if (type === 'KELUAR') {
+                const insufficient = cartEntries.find(e => e.qty > e.item.stock);
+                if (insufficient) { showToast(`Stok ${insufficient.item.name} tidak cukup (sisa ${insufficient.item.stock}).`, 'error'); return; }
+            }
+
             const isAuto = !!state.autoApproveDefault;
+            const baseTs = Date.now();
+            const createdTxs = cartEntries.map(({ item, qty }, idx) => {
+                const itemIdx = state.items.findIndex(i => i.id === item.id);
+                if (isAuto && itemIdx !== -1) state.items[itemIdx].stock += (type === 'MASUK' ? qty : -qty);
 
-            if (type === 'KELUAR' && qty > item.stock) {
-                showToast(`Stok tidak cukup! Sisa stok hanya ${item.stock} ${item.unit}.`, 'error');
-                return;
+                return {
+                    id: 'TRX-' + (baseTs + idx).toString().slice(-5),
+                    date, timestamp: baseTs + idx, type,
+                    itemId: item.id, itemName: item.name, category: item.category, unit: item.unit,
+                    qty, unitPrice: item.price, totalPrice: qty * item.price,
+                    party, phone,
+                    note: note || (type === 'KELUAR' ? 'Pengambilan barang' : 'Pemasukan barang'),
+                    adminNote: isAuto ? 'Diproses otomatis' : '',
+                    photo: currentCompressedPhotoBase64 || '',
+                    status: isAuto ? (type === 'MASUK' ? 'COMPLETED' : 'APPROVED') : 'PENDING',
+                    mode: isAuto ? 'AUTO' : 'PENDING'
+                };
+            });
+
+            state.transactions.unshift(...createdTxs);
+            saveState(); txCart = {}; closeFormModal(); refreshUI();
+            showToast(`${createdTxs.length} jenis barang disimpan! Menyinkronkan ke Database...`, 'info');
+
+            for (const tx of createdTxs) {
+                try {
+                    const res = await postToBackend({ action: 'saveTransaction', tx });
+                    if (res && res.success && res.data) {
+                        state.items = res.data.items; state.transactions = res.data.transactions; saveState();
+                    }
+                } catch (err) {}
             }
-
-            const newTx = {
-                id: 'TRX-' + Date.now().toString().slice(-5),
-                date,
-                timestamp: Date.now(),
-                type,
-                itemId: item.id,
-                itemName: item.name,
-                category: item.category,
-                unit: item.unit,
-                qty,
-                unitPrice: item.price,
-                totalPrice: qty * item.price,
-                party,
-                phone,
-                note: note || (type === 'KELUAR' ? 'Pengambilan barang' : 'Pemasukan barang'),
-                adminNote: isAuto ? 'Diproses otomatis' : '',
-                photo: currentCompressedPhotoBase64 || '',
-                status: isAuto ? (type === 'MASUK' ? 'COMPLETED' : 'APPROVED') : 'PENDING',
-                mode: isAuto ? 'AUTO' : 'PENDING'
-            };
-
-            // Simpan lokal instan (UI langsung berubah cepat)
-            if (isAuto) state.items[itemIdx].stock += (type === 'MASUK' ? qty : -qty);
-            state.transactions.unshift(newTx);
-            saveState();
-            closeFormModal();
             refreshUI();
-            showToast(isAuto ? 'Transaksi disimpan! Menyinkronkan ke Spreadsheet...' : 'Pengajuan dikirim! Menyinkronkan ke Spreadsheet...', 'info');
-
-            // Kirim ke Google Apps Script + Upload Foto ke Drive
-            try {
-                const res = await postToBackend({ action: 'saveTransaction', tx: newTx });
-                if (res && res.success && res.data) {
-                    state.items = res.data.items;
-                    state.transactions = res.data.transactions;
-                    saveState();
-                    refreshUI();
-                    showToast('Berhasil tersimpan di Spreadsheet & Drive!', 'success');
-                }
-            } catch (err) {
-                showToast('Tersimpan lokal, gagal kirim ke Spreadsheet.', 'warning');
-            }
         }
 
-        // ==========================================
-        // ADMIN: DATA BARANG
-        // ==========================================
         function renderAdminItems() {
             const listEl = document.getElementById('admin-items-list');
             const pillsEl = document.getElementById('admin-category-pills');
@@ -1520,10 +1507,7 @@
                 (item.name.toLowerCase().includes(search) || item.category.toLowerCase().includes(search)) &&
                 (activeCategoryFilter === 'ALL' || item.category === activeCategoryFilter)
             );
-            if (filtered.length === 0) {
-                listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200/70">Belum ada data barang.</div>`;
-                return;
-            }
+            if (filtered.length === 0) { listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200/70">Belum ada data barang.</div>`; return; }
             listEl.innerHTML = filtered.map(item => `
                 <div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(15,23,42,0.03)] border border-slate-200/70 flex items-center justify-between gap-3">
                     <div class="min-w-0 flex-1">
@@ -1570,10 +1554,7 @@
             document.getElementById('item-modal').classList.remove('hidden');
         }
 
-        function closeItemModal() {
-            document.getElementById('item-modal').classList.add('hidden');
-            if (returnToMasukModalAfterNewItem) { returnToMasukModalAfterNewItem = false; openFormModal('MASUK'); }
-        }
+        function closeItemModal() { document.getElementById('item-modal').classList.add('hidden'); }
 
         async function handleSaveItem(e) {
             e.preventDefault();
@@ -1590,52 +1571,35 @@
             const idx = state.items.findIndex(i => i.id === itemObj.id);
             if (idx !== -1) state.items[idx] = itemObj;
             else state.items.push(itemObj);
-            saveState();
-            document.getElementById('item-modal').classList.add('hidden');
-            refreshUI();
-            showToast('Menyimpan barang ke Spreadsheet...', 'info');
+            saveState(); document.getElementById('item-modal').classList.add('hidden'); refreshUI();
+            showToast('Menyimpan barang ke Database...', 'info');
 
             try {
                 const res = await postToBackend({ action: 'saveItem', item: itemObj });
                 if (res && res.success && res.data) {
-                    state.items = res.data.items;
-                    saveState();
-                    refreshUI();
-                    showToast('Data barang tersimpan di Spreadsheet!', 'success');
+                    state.items = res.data.items; saveState(); refreshUI();
+                    showToast('Data barang tersimpan di Database!', 'success');
                 }
             } catch (err) {}
-
-            if (returnToMasukModalAfterNewItem) { returnToMasukModalAfterNewItem = false; openFormModal('MASUK', itemObj.id); }
         }
 
         function deleteItem(itemId) {
             const item = state.items.find(i => i.id === itemId);
             if (!item) return;
             openConfirmModal({
-                title: 'Hapus Data Barang?',
-                desc: `Hapus "${item.name}" dari daftar barang?`,
-                type: 'cancel',
-                yesText: 'Ya, Hapus',
+                title: 'Hapus Data Barang?', desc: `Hapus "${item.name}" dari daftar barang?`,
+                type: 'cancel', yesText: 'Ya, Hapus',
                 onYes: async () => {
                     state.items = state.items.filter(i => i.id !== itemId);
-                    saveState();
-                    refreshUI();
-                    showToast('Menghapus barang...', 'info');
+                    saveState(); refreshUI(); showToast('Menghapus barang...', 'info');
                     try {
                         const res = await postToBackend({ action: 'deleteItem', itemId });
-                        if (res && res.success && res.data) {
-                            state.items = res.data.items;
-                            saveState();
-                            refreshUI();
-                        }
+                        if (res && res.success && res.data) { state.items = res.data.items; saveState(); refreshUI(); }
                     } catch (e) {}
                 }
             });
         }
 
-        // ==========================================
-        // ADMIN: KONFIRMASI ACC / CANCEL
-        // ==========================================
         function renderAdminPending() {
             const container = document.getElementById('admin-pending-list');
             const list = state.transactions.filter(t => t.status === 'PENDING').sort((a, b) => b.timestamp - a.timestamp);
@@ -1680,8 +1644,7 @@
             openConfirmModal({
                 title: tx.type === 'MASUK' ? 'ACC Pemasukan Barang?' : 'ACC Pengambilan Barang?',
                 desc: `Setujui ${tx.qty} ${tx.unit} "${tx.itemName}"?`,
-                type: 'approve',
-                yesText: 'Ya, ACC',
+                type: 'approve', yesText: 'Ya, ACC',
                 onYes: async (adminNote) => {
                     const txIdx = state.transactions.findIndex(t => t.id === txId);
                     const itemIdx = state.items.findIndex(i => i.id === tx.itemId);
@@ -1689,14 +1652,12 @@
                         state.items[itemIdx].stock += (tx.type === 'MASUK' ? tx.qty : -tx.qty);
                         state.transactions[txIdx].status = tx.type === 'MASUK' ? 'COMPLETED' : 'APPROVED';
                         state.transactions[txIdx].adminNote = adminNote || 'Di-ACC Admin';
-                        saveState(); refreshUI();
-                        showToast('Memproses ACC ke Spreadsheet...', 'info');
+                        saveState(); refreshUI(); showToast('Memproses ACC ke Database...', 'info');
                         try {
                             const res = await postToBackend({ action: 'approveTransaction', txId, adminNote });
                             if (res && res.success && res.data) {
                                 state.items = res.data.items; state.transactions = res.data.transactions;
-                                saveState(); refreshUI();
-                                showToast('ACC berhasil tersimpan!', 'success');
+                                saveState(); refreshUI(); showToast('ACC berhasil tersimpan!', 'success');
                             }
                         } catch (e) {}
                     }
@@ -1708,25 +1669,18 @@
             const tx = state.transactions.find(t => t.id === txId);
             if (!tx) return;
             openConfirmModal({
-                title: 'Cancel Transaksi?',
-                desc: `Tolak transaksi "${tx.itemName}"?`,
-                type: 'cancel',
-                requireNote: true,
-                noteLabel: 'Alasan Cancel (Wajib) *',
-                yesText: 'Ya, Cancel',
+                title: 'Cancel Transaksi?', desc: `Tolak transaksi "${tx.itemName}"?`,
+                type: 'cancel', requireNote: true, noteLabel: 'Alasan Cancel (Wajib) *', yesText: 'Ya, Cancel',
                 onYes: async (adminNote) => {
                     const txIdx = state.transactions.findIndex(t => t.id === txId);
                     if (txIdx !== -1) {
-                        state.transactions[txIdx].status = 'REJECTED';
-                        state.transactions[txIdx].adminNote = adminNote;
-                        saveState(); refreshUI();
-                        showToast('Memproses pembatalan ke Spreadsheet...', 'info');
+                        state.transactions[txIdx].status = 'REJECTED'; state.transactions[txIdx].adminNote = adminNote;
+                        saveState(); refreshUI(); showToast('Memproses pembatalan ke Database...', 'info');
                         try {
                             const res = await postToBackend({ action: 'cancelTransaction', txId, adminNote });
                             if (res && res.success && res.data) {
                                 state.items = res.data.items; state.transactions = res.data.transactions;
-                                saveState(); refreshUI();
-                                showToast('Transaksi dibatalkan!', 'success');
+                                saveState(); refreshUI(); showToast('Transaksi dibatalkan!', 'success');
                             }
                         } catch (e) {}
                     }
@@ -1734,9 +1688,6 @@
             });
         }
 
-        // ==========================================
-        // RIWAYAT & CSV
-        // ==========================================
         function setHistoryFilter(filter) {
             activeHistoryFilter = filter;
             document.querySelectorAll('.hfilter-btn').forEach(btn => {
@@ -1782,15 +1733,106 @@
             }).join('');
         }
 
+        function escapeExcelHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function exportToCSV() {
-            const headers = ['ID', 'Tanggal', 'Tipe', 'Barang', 'Kategori', 'Jumlah', 'Satuan', 'Harga Satuan', 'Total Nilai', 'Pihak Terkait', 'No HP WA', 'Keterangan', 'Keterangan Admin', 'Status'];
-            const rows = state.transactions.map(t => [t.id, t.date, t.type, `"${t.itemName}"`, `"${t.category}"`, t.qty, t.unit, t.unitPrice, t.totalPrice, `"${t.party}"`, normalizePhoneWA(t.phone || DEFAULT_WA_NUMBER), `"${t.note || ''}"`, `"${t.adminNote || ''}"`, t.status]);
-            const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const headers = [
+                'ID', 'Tanggal', 'Tipe', 'Barang', 'Kategori', 'Jumlah', 'Satuan',
+                'Harga Satuan (Rp)', 'Total Nilai (Rp)', 'Pihak Terkait', 'No HP WA',
+                'Keterangan', 'Keterangan Admin', 'Status'
+            ];
+
+            const sortedTx = [...state.transactions].sort((a, b) => b.timestamp - a.timestamp);
+            const totalQty = sortedTx.reduce((s, t) => s + Number(t.qty || 0), 0);
+            const totalNilai = sortedTx.reduce((s, t) => s + Number(t.totalPrice || 0), 0);
+
+            const rowsHtml = sortedTx.map((t, i) => {
+                const rowBg = i % 2 === 1 ? '#F8FAFC' : '#FFFFFF';
+                const statusColor = t.status === 'REJECTED' ? '#BE123C' : (t.status === 'PENDING' ? '#4338CA' : '#047857');
+                const phoneText = "'" + normalizePhoneWA(t.phone || DEFAULT_WA_NUMBER);
+                return `
+                    <tr style="background:${rowBg};">
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;text-align:center;mso-number-format:'\\@';">${escapeExcelHtml(t.id)}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;text-align:center;mso-number-format:'yyyy-mm-dd';">${escapeExcelHtml(t.date)}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;text-align:center;font-weight:bold;">${escapeExcelHtml(t.type)}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;">${escapeExcelHtml(t.itemName)}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;">${escapeExcelHtml(t.category || '-')}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;text-align:right;mso-number-format:'#,##0';">${Number(t.qty || 0)}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;text-align:center;">${escapeExcelHtml(t.unit || '')}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;text-align:right;mso-number-format:'#,##0';">${Number(t.unitPrice || 0)}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;text-align:right;mso-number-format:'#,##0';">${Number(t.totalPrice || 0)}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;">${escapeExcelHtml(t.party || '')}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;mso-number-format:'\\@';">${escapeExcelHtml(phoneText)}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;">${escapeExcelHtml(t.note || '-')}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;">${escapeExcelHtml(t.adminNote || '-')}</td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;text-align:center;font-weight:bold;color:${statusColor};">${escapeExcelHtml(t.status)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const headerHtml = headers.map(h =>
+                `<th style="border:1px solid #3730A3;background:#5348E0;color:#FFFFFF;padding:8px 10px;text-align:center;font-weight:bold;">${escapeExcelHtml(h)}</th>`
+            ).join('');
+
+            const excelDoc = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:x="urn:schemas-microsoft-com:office:excel"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; }
+                        table { border-collapse: collapse; width: 100%; }
+                    </style>
+                </head>
+                <body>
+                    <table>
+                        <tr>
+                            <td colspan="14" style="font-size:15pt;font-weight:bold;color:#1E293B;padding:6px 4px;">
+                                Laporan Transaksi Inventaris Barang
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="14" style="font-size:10pt;color:#64748B;padding:0 4px 10px 4px;">
+                                Tanggal Unduh: ${escapeExcelHtml(getOffsetDate(0))} | Total Baris: ${sortedTx.length}
+                            </td>
+                        </tr>
+                        <thead><tr>${headerHtml}</tr></thead>
+                        <tbody>
+                            ${rowsHtml || `<tr><td colspan="14" style="border:1px solid #CBD5E1;padding:12px;text-align:center;color:#94A3B8;">Belum ada data transaksi.</td></tr>`}
+                        </tbody>
+                        <tfoot>
+                            <tr style="background:#EEF2FF;font-weight:bold;">
+                                <td colspan="5" style="border:1px solid #CBD5E1;padding:7px 8px;text-align:right;">TOTAL</td>
+                                <td style="border:1px solid #CBD5E1;padding:7px 8px;text-align:right;mso-number-format:'#,##0';">${totalQty}</td>
+                                <td colspan="2" style="border:1px solid #CBD5E1;padding:7px 8px;"></td>
+                                <td style="border:1px solid #CBD5E1;padding:7px 8px;text-align:right;mso-number-format:'#,##0';">${totalNilai}</td>
+                                <td colspan="5" style="border:1px solid #CBD5E1;padding:7px 8px;"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff' + excelDoc], {
+                type: 'application/vnd.ms-excel;charset=utf-8;'
+            });
+            const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
-            link.setAttribute('href', encodeURI(csv));
-            link.setAttribute('download', `Inventaris_${getOffsetDate(0)}.csv`);
-            document.body.appendChild(link); link.click(); document.body.removeChild(link);
-            showToast('Laporan CSV berhasil diunduh!', 'success');
+            link.href = url;
+            link.download = `Inventaris_${getOffsetDate(0)}.xls`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Laporan Excel (.xls) berhasil diunduh!', 'success');
         }
 
         let confirmConfig = null;
@@ -1810,29 +1852,20 @@
             document.getElementById('confirm-modal').classList.remove('hidden');
         }
 
-        function closeConfirmModal() {
-            document.getElementById('confirm-modal').classList.add('hidden');
-            confirmConfig = null;
-        }
+        function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); confirmConfig = null; }
 
         document.getElementById('confirm-yes-btn').addEventListener('click', () => {
             if (!confirmConfig) return;
             const noteVal = document.getElementById('confirm-note-input').value.trim();
-            if (confirmConfig.requireNote && !noteVal) {
-                document.getElementById('confirm-note-error').classList.remove('hidden');
-                return;
-            }
+            if (confirmConfig.requireNote && !noteVal) { document.getElementById('confirm-note-error').classList.remove('hidden'); return; }
             const cb = confirmConfig.onYes;
             closeConfirmModal();
             if (cb) cb(noteVal);
         });
 
-        // ==========================================
-        // INIT: INSTANT LOAD LOKAL + AUTO SYNC SHEET
-        // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
-            refreshUI(); // Tampilkan data cache lokal seketika
-            syncFromGoogleSheet(false); // Sinkronkan terbaru dari Google Sheet di background
+            refreshUI();
+            syncFromGoogleSheet(false);
         });
     </script>
 </body>
