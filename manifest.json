@@ -1,0 +1,31 @@
+{
+  "name": "Sistem Inventaris Barang",
+  "short_name": "Inventaris",
+  "description": "Aplikasi Pemasukan, Pengambilan & Manajemen Stok Barang",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#5348E0",
+  "theme_color": "#5348E0",
+  "icons": [
+    {
+      "src": "./logo-mwr.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-mwr.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-mwr.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
