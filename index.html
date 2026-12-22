@@ -429,106 +429,116 @@
         </div>
     </nav>
 
-    <!-- MODAL 1: FORM TRANSAKSI -->
+    <!-- MODAL 1: FORM TRANSAKSI (RINGKAS & 2 KOLOM DI HP) -->
     <div id="transaction-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in max-h-[92vh] flex flex-col">
-            <div id="tx-modal-header" class="p-4 sm:p-5 bg-[#0E9F6E] text-white flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
-                        <i id="tx-modal-icon" class="fa-solid fa-hand-holding text-base"></i>
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in max-h-[90vh] flex flex-col">
+            <div id="tx-modal-header" class="px-4 py-3.5 bg-[#0E9F6E] text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+                        <i id="tx-modal-icon" class="fa-solid fa-hand-holding text-sm"></i>
                     </div>
                     <div>
-                        <h3 id="tx-modal-title" class="text-base font-bold leading-tight">Form Pengambilan Barang</h3>
-                        <p id="tx-modal-subtitle" class="text-[11px] text-white/85">Stok berkurang otomatis atau masuk antrean konfirmasi</p>
+                        <h3 id="tx-modal-title" class="text-sm font-bold leading-tight">Form Pengambilan Barang</h3>
+                        <p id="tx-modal-subtitle" class="text-[10px] text-white/85">Stok berkurang otomatis atau masuk antrean konfirmasi</p>
                     </div>
                 </div>
-                <button onclick="closeFormModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
+                <button onclick="closeFormModal()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
 
-            <form id="tx-form" onsubmit="handleTransactionSubmit(event)" class="p-5 space-y-4 overflow-y-auto">
+            <form id="tx-form" onsubmit="handleTransactionSubmit(event)" class="p-4 space-y-3 overflow-y-auto">
                 <input type="hidden" id="tx-type" value="KELUAR">
+
+                <!-- Baris 1: Pilih Barang (Full Width agar terbaca jelas) -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs font-bold text-slate-700">Pilih Barang <span class="text-rose-500">*</span></label>
-                        <button type="button" id="tx-add-new-item-btn" onclick="openItemModalFromTx()" class="hidden text-[11px] font-bold text-[#D97706] hover:text-[#B45309] bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-lg transition flex items-center gap-1">
-                            <i class="fa-solid fa-plus text-[10px]"></i> Tambahkan Barang
+                        <label class="text-[11px] font-bold text-slate-700">Pilih Barang <span class="text-rose-500">*</span></label>
+                        <button type="button" id="tx-add-new-item-btn" onclick="openItemModalFromTx()" class="hidden text-[10px] font-bold text-[#D97706] hover:text-[#B45309] bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-lg transition flex items-center gap-1">
+                            <i class="fa-solid fa-plus text-[9px]"></i> Barang Baru
                         </button>
                     </div>
-                    <select id="tx-item-id" required onchange="updateTxPreview()" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
+                    <select id="tx-item-id" required onchange="updateTxPreview()" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
                         <option value="">-- Pilih Barang --</option>
                     </select>
-                    <div id="tx-item-info" class="hidden mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs">
-                        <span class="text-slate-500">Stok saat ini: <strong id="tx-info-stock" class="text-slate-900">0</strong></span>
+                    <div id="tx-item-info" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center justify-between text-[11px]">
+                        <span class="text-slate-500">Stok: <strong id="tx-info-stock" class="text-slate-900">0</strong></span>
                         <span class="text-slate-500">Harga: <strong id="tx-info-price" class="text-[#5348E0]">Rp 0</strong></span>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <!-- Baris 2: Jumlah & Tanggal (2 Kolom) -->
+                <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah <span class="text-rose-500">*</span></label>
-                        <input type="number" id="tx-qty" min="1" required oninput="updateTxPreview()" placeholder="0" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Jumlah <span class="text-rose-500">*</span></label>
+                        <input type="number" id="tx-qty" min="1" required oninput="updateTxPreview()" placeholder="0" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal <span class="text-rose-500">*</span></label>
-                        <input type="date" id="tx-date" required class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Tanggal <span class="text-rose-500">*</span></label>
+                        <input type="date" id="tx-date" required class="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
                     </div>
                 </div>
 
-                <div>
-                    <label id="tx-party-label" class="block text-xs font-bold text-slate-700 mb-1">Nama Pengambil / Divisi <span class="text-rose-500">*</span></label>
-                    <input type="text" id="tx-party" required placeholder="Contoh: Budi Santoso (Divisi Produksi)" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
+                <!-- Baris 3: Nama Pengambil/Supplier & No. WA (2 Kolom) -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label id="tx-party-label" class="block text-[11px] font-bold text-slate-700 mb-1 truncate">Nama / Divisi <span class="text-rose-500">*</span></label>
+                        <input type="text" id="tx-party" required placeholder="Budi (Produksi)" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1 truncate">No. WhatsApp <span class="text-rose-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-brands fa-whatsapp text-emerald-500 text-xs absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="tel" id="tx-phone" required placeholder="62831..." value="6283133772292" class="w-full pl-7 pr-2.5 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                        </div>
+                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">Awali dgn <strong>62</strong></p>
+                    </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">No. HP / WhatsApp <span class="text-rose-500">*</span></label>
-                    <div class="relative">
-                        <i class="fa-brands fa-whatsapp text-emerald-500 text-base absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="tel" id="tx-phone" required placeholder="6283133772292" value="6283133772292" class="w-full pl-10 pr-3.5 py-2.5 text-sm font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                <!-- Baris 4: Keterangan & Foto Bukti (2 Kolom) -->
+                <div class="grid grid-cols-2 gap-2.5 items-start">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Keterangan</label>
+                        <input type="text" id="tx-note" placeholder="Catatan tambahan..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
                     </div>
-                    <p class="text-[10px] text-slate-400 mt-1">Gunakan awalan kode negara <strong>62</strong> untuk pengingat WA.</p>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Keperluan</label>
-                    <input type="text" id="tx-note" placeholder="Catatan tambahan..." class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] focus:bg-white">
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label class="text-xs font-bold text-slate-700">Foto Bukti Barang <span class="text-[10px] font-normal text-slate-400">(Kompres &amp; Simpan Drive)</span></label>
-                        <span id="tx-photo-size-badge" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full"></span>
-                    </div>
-                    <input type="file" id="tx-photo-input" accept="image/*" capture="environment" onchange="handleTxPhotoUpload(event)" class="hidden">
-                    <button type="button" id="tx-photo-upload-btn" onclick="document.getElementById('tx-photo-input').click()" class="w-full py-3 px-4 border-2 border-dashed border-slate-300 hover:border-[#5348E0] hover:bg-indigo-50/40 rounded-2xl text-xs font-semibold text-slate-600 flex items-center justify-center gap-2 transition">
-                        <i class="fa-solid fa-camera text-base text-[#5348E0]"></i><span>Ambil / Upload Foto Bukti</span>
-                    </button>
-                    <div id="tx-photo-compressing" class="hidden mt-2 p-2.5 rounded-xl bg-indigo-50 text-[#5348E0] text-xs font-semibold flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-spinner fa-spin"></i><span>Mengompres foto secara otomatis...</span>
-                    </div>
-                    <div id="tx-photo-preview-box" class="hidden mt-2 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
-                        <img id="tx-photo-preview-img" src="" alt="Preview Foto" class="w-full max-h-44 object-cover">
-                        <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between bg-slate-900/75 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-[11px]">
-                            <span id="tx-photo-info-text" class="truncate font-medium">Terkompresi</span>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <button type="button" onclick="document.getElementById('tx-photo-input').click()" class="text-indigo-200 hover:text-white font-bold">Ganti</button>
-                                <button type="button" onclick="removeTxPhoto()" class="text-rose-300 hover:text-rose-100 font-bold">Hapus</button>
-                            </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-[11px] font-bold text-slate-700">Foto Bukti</label>
+                            <span id="tx-photo-size-badge" class="hidden text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded-full"></span>
+                        </div>
+                        <input type="file" id="tx-photo-input" accept="image/*" capture="environment" onchange="handleTxPhotoUpload(event)" class="hidden">
+                        <button type="button" id="tx-photo-upload-btn" onclick="document.getElementById('tx-photo-input').click()" class="w-full py-2 px-2 border border-dashed border-slate-300 hover:border-[#5348E0] hover:bg-indigo-50/40 rounded-xl text-[11px] font-semibold text-slate-600 flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-camera text-xs text-[#5348E0]"></i><span class="truncate">Upload Foto</span>
+                        </button>
+                        <div id="tx-photo-compressing" class="hidden py-2 px-2 rounded-xl bg-indigo-50 text-[#5348E0] text-[10px] font-semibold flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-spinner fa-spin"></i><span>Kompres...</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="p-3 rounded-xl bg-slate-100 flex items-center justify-between text-xs">
+                <!-- Preview Foto (Muncul penuh di bawah jika sudah upload) -->
+                <div id="tx-photo-preview-box" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                    <img id="tx-photo-preview-img" src="" alt="Preview Foto" class="w-full max-h-36 object-cover">
+                    <div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between bg-slate-900/75 backdrop-blur-xs text-white px-2.5 py-1 rounded-lg text-[10px]">
+                        <span id="tx-photo-info-text" class="truncate font-medium">Terkompresi</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="document.getElementById('tx-photo-input').click()" class="text-indigo-200 hover:text-white font-bold">Ganti</button>
+                            <button type="button" onclick="removeTxPhoto()" class="text-rose-300 hover:text-rose-100 font-bold">Hapus</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Nilai Barang -->
+                <div class="px-3 py-2 rounded-xl bg-slate-100 flex items-center justify-between text-xs">
                     <span class="text-slate-600 font-medium">Total Nilai Barang:</span>
                     <span id="tx-total-value" class="text-sm font-extrabold text-slate-900">Rp 0</span>
                 </div>
 
-                <div id="tx-stock-error" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+                <div id="tx-stock-error" class="hidden p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-medium flex items-center gap-2">
                     <i class="fa-solid fa-circle-exclamation"></i><span>Jumlah pengambilan melebihi stok tersedia!</span>
                 </div>
 
-                <button type="submit" id="tx-submit-btn" class="w-full py-3.5 bg-[#0E9F6E] hover:bg-[#0B875D] text-white font-bold text-sm rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
+                <button type="submit" id="tx-submit-btn" class="w-full py-3 bg-[#0E9F6E] hover:bg-[#0B875D] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-paper-plane"></i> Ajukan Pengambilan Barang
                 </button>
             </form>
@@ -1337,9 +1347,9 @@
                 document.getElementById('tx-photo-preview-img').src = result.dataUrl;
                 document.getElementById('tx-photo-info-text').textContent = `Terkompresi (${currentCompressedPhotoInfo})`;
                 const badge = document.getElementById('tx-photo-size-badge');
-                badge.textContent = `Hemat: ${result.compressedKB} KB`;
+                badge.textContent = `${result.compressedKB} KB`;
                 badge.classList.remove('hidden');
-                loadingEl.classList.add('hidden'); previewBox.classList.remove('hidden');
+                loadingEl.classList.add('hidden'); uploadBtn.classList.remove('hidden'); previewBox.classList.remove('hidden');
             } catch (err) {
                 loadingEl.classList.add('hidden'); uploadBtn.classList.remove('hidden');
                 showToast(err.message || 'Gagal mengompres foto.', 'error');
@@ -1381,18 +1391,20 @@
             const btn = document.getElementById('tx-submit-btn');
 
             if (type === 'KELUAR') {
-                header.className = 'p-4 sm:p-5 bg-[#0E9F6E] text-white flex items-center justify-between shrink-0';
+                header.className = 'px-4 py-3.5 bg-[#0E9F6E] text-white flex items-center justify-between shrink-0';
                 title.textContent = 'Form Pengambilan Barang';
-                document.getElementById('tx-party-label').innerHTML = 'Nama Pengambil / Divisi <span class="text-rose-500">*</span>';
+                document.getElementById('tx-party-label').innerHTML = 'Nama / Divisi <span class="text-rose-500">*</span>';
+                document.getElementById('tx-party').placeholder = 'Budi (Produksi)';
                 addBtn.classList.add('hidden');
-                btn.className = `w-full py-3.5 ${isAuto ? 'bg-[#0E9F6E]' : 'bg-[#5348E0]'} text-white font-bold text-sm rounded-2xl shadow-sm transition flex items-center justify-center gap-2`;
+                btn.className = `w-full py-3 ${isAuto ? 'bg-[#0E9F6E]' : 'bg-[#5348E0]'} text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-2`;
                 btn.innerHTML = isAuto ? '<i class="fa-solid fa-circle-check"></i> Simpan Pengambilan Barang' : '<i class="fa-solid fa-paper-plane"></i> Ajukan Pengambilan Barang';
             } else {
-                header.className = 'p-4 sm:p-5 bg-[#D97706] text-white flex items-center justify-between shrink-0';
+                header.className = 'px-4 py-3.5 bg-[#D97706] text-white flex items-center justify-between shrink-0';
                 title.textContent = 'Form Pemasukan Barang';
-                document.getElementById('tx-party-label').innerHTML = 'Supplier / Sumber Barang <span class="text-rose-500">*</span>';
+                document.getElementById('tx-party-label').innerHTML = 'Supplier / Sumber <span class="text-rose-500">*</span>';
+                document.getElementById('tx-party').placeholder = 'Nama Supplier / Toko';
                 addBtn.classList.remove('hidden');
-                btn.className = `w-full py-3.5 ${isAuto ? 'bg-[#D97706]' : 'bg-[#5348E0]'} text-white font-bold text-sm rounded-2xl shadow-sm transition flex items-center justify-center gap-2`;
+                btn.className = `w-full py-3 ${isAuto ? 'bg-[#D97706]' : 'bg-[#5348E0]'} text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-2`;
                 btn.innerHTML = isAuto ? '<i class="fa-solid fa-circle-check"></i> Simpan Pemasukan Barang' : '<i class="fa-solid fa-paper-plane"></i> Ajukan Pemasukan Barang';
             }
             document.getElementById('transaction-modal').classList.remove('hidden');
