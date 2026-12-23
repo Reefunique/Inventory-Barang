@@ -61,6 +61,37 @@
         }
         .header-safe { padding-top: max(1.1rem, env(safe-area-inset-top)); }
         .bottom-nav-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+        /* Kunci tata letak agar selalu rapi di HP & tidak terpotong */
+        .admin-actions-bar {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        @media (min-width: 640px) {
+            .admin-header-flex {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+            .admin-actions-bar {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+        }
+        .confirm-grid-2col {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            align-items: start;
+        }
+        .subtab-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 4px;
+        }
     </style>
 </head>
 <body class="min-h-screen pb-16">
@@ -309,49 +340,37 @@
             </div>
 
             <div id="admin-unlocked-content" class="hidden space-y-3.5">
-                <!-- KARTU KONTROL ADMIN (RAPI DI HP & TABLET) -->
+                <!-- KARTU KONTROL ADMIN (RAPI DI HP & DESKTOP) -->
                 <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-[0_2px_10px_rgba(15,23,42,0.04)] border border-slate-200/70 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="admin-header-flex space-y-2.5 sm:space-y-0">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#5348E0] flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-user-shield text-base"></i>
                             </div>
                             <div class="min-w-0">
-                                <h2 class="text-sm font-extrabold text-slate-900 truncate">Panel Kontrol Admin</h2>
-                                <p id="admin-name-label" class="text-[11px] text-slate-500 truncate">Login sebagai: Admin</p>
+                                <h2 class="text-sm font-extrabold text-slate-900 leading-tight">Panel Kontrol Admin</h2>
+                                <p id="admin-name-label" class="text-[11px] text-slate-500 leading-tight mt-0.5">Login sebagai: Admin</p>
                             </div>
                         </div>
-                        <div class="hidden sm:flex items-center gap-1.5 shrink-0">
-                            <button onclick="exportToCSV()" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
+
+                        <div class="admin-actions-bar shrink-0">
+                            <button onclick="exportToCSV()" class="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition whitespace-nowrap">
                                 <i class="fa-solid fa-file-csv"></i> CSV
                             </button>
-                            <button onclick="openChangePinModal()" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-[#5348E0] border border-indigo-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
+                            <button onclick="openChangePinModal()" class="py-2 px-3 bg-indigo-50 hover:bg-indigo-100 text-[#5348E0] border border-indigo-200 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition whitespace-nowrap">
                                 <i class="fa-solid fa-key"></i> Ubah PIN
                             </button>
-                            <button onclick="exitAdminPanel()" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
+                            <button onclick="exitAdminPanel()" class="py-2 px-3 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition whitespace-nowrap">
                                 <i class="fa-solid fa-right-from-bracket"></i> Keluar
                             </button>
                         </div>
-                    </div>
-
-                    <!-- Baris tombol khusus HP agar tidak berdesakan -->
-                    <div class="grid grid-cols-3 gap-1.5 sm:hidden">
-                        <button onclick="exportToCSV()" class="py-2 bg-emerald-50 active:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1">
-                            <i class="fa-solid fa-file-csv"></i> CSV
-                        </button>
-                        <button onclick="openChangePinModal()" class="py-2 bg-indigo-50 active:bg-indigo-100 text-[#5348E0] border border-indigo-200 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1">
-                            <i class="fa-solid fa-key"></i> Ubah PIN
-                        </button>
-                        <button onclick="exitAdminPanel()" class="py-2 bg-rose-50 active:bg-rose-600 text-rose-600 active:text-white border border-rose-200 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1">
-                            <i class="fa-solid fa-right-from-bracket"></i> Keluar
-                        </button>
                     </div>
 
                     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                                 <i class="fa-solid fa-bolt text-amber-500 shrink-0"></i>
-                                <span class="truncate">Proses Stok Otomatis (Tanpa Antre)</span>
+                                <span>Proses Stok Otomatis (Tanpa Antre)</span>
                             </div>
                             <p id="auto-mode-desc" class="text-[10px] text-slate-500 mt-0.5 leading-snug">Nonaktif: Semua pemasukan &amp; pengambilan menunggu konfirmasi Admin.</p>
                         </div>
@@ -361,8 +380,8 @@
                         </label>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
-                        <button onclick="switchAdminSubTab('barang')" id="subtab-btn-barang" class="admin-subtab-btn py-2 px-1.5 rounded-lg text-[11px] font-bold bg-white text-[#5348E0] shadow-2xs transition whitespace-nowrap truncate">Database Barang</button>
+                    <div class="subtab-grid-3 bg-slate-100 p-1 rounded-xl">
+                        <button onclick="switchAdminSubTab('barang')" id="subtab-btn-barang" class="admin-subtab-btn py-2 px-1.5 rounded-lg text-[11px] font-bold bg-white text-[#5348E0] shadow-2xs transition leading-tight text-center">Database Barang</button>
                         <button onclick="switchAdminSubTab('konfirmasi')" id="subtab-btn-konfirmasi" class="admin-subtab-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1 whitespace-nowrap">
                             <span>Konfirmasi</span>
                             <span id="subtab-pending-badge" class="hidden bg-rose-500 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">0</span>
@@ -394,7 +413,7 @@
                     <div id="admin-items-list" class="space-y-2.5"></div>
                 </div>
 
-                <!-- SUBTAB 2: KONFIRMASI (2 KOLOM DI HP & DESKTOP) -->
+                <!-- SUBTAB 2: KONFIRMASI (SELALU 2 KOLOM BERDAMPINGAN) -->
                 <div id="admin-subtab-konfirmasi" class="hidden space-y-3">
                     <div class="bg-amber-50/90 border border-amber-200/90 rounded-2xl p-3.5 flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -406,25 +425,25 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2.5 sm:gap-3 items-start">
-                        <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-[0_2px_10px_rgba(15,23,42,0.04)] border border-emerald-200/90 space-y-2 min-w-0">
+                    <div class="confirm-grid-2col">
+                        <div class="bg-white rounded-2xl p-3 shadow-[0_2px_10px_rgba(15,23,42,0.04)] border border-emerald-200/90 space-y-2.5 min-w-0">
                             <div class="flex items-center justify-between gap-1 pb-2 border-b border-emerald-100">
-                                <span class="text-[11px] sm:text-xs font-extrabold text-[#0E9F6E] flex items-center gap-1 truncate">
+                                <span class="text-xs font-extrabold text-[#0E9F6E] flex items-center gap-1 truncate">
                                     <i class="fa-solid fa-arrow-down shrink-0"></i>
                                     <span class="truncate">Kolom Masuk</span>
                                 </span>
-                                <span id="pending-masuk-count" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">0</span>
+                                <span id="pending-masuk-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">0</span>
                             </div>
                             <div id="admin-pending-masuk-list" class="space-y-2"></div>
                         </div>
 
-                        <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-[0_2px_10px_rgba(15,23,42,0.04)] border border-rose-200/90 space-y-2 min-w-0">
+                        <div class="bg-white rounded-2xl p-3 shadow-[0_2px_10px_rgba(15,23,42,0.04)] border border-rose-200/90 space-y-2.5 min-w-0">
                             <div class="flex items-center justify-between gap-1 pb-2 border-b border-rose-100">
-                                <span class="text-[11px] sm:text-xs font-extrabold text-rose-600 flex items-center gap-1 truncate">
+                                <span class="text-xs font-extrabold text-rose-600 flex items-center gap-1 truncate">
                                     <i class="fa-solid fa-arrow-up shrink-0"></i>
                                     <span class="truncate">Kolom Keluar</span>
                                 </span>
-                                <span id="pending-keluar-count" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 shrink-0">0</span>
+                                <span id="pending-keluar-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 shrink-0">0</span>
                             </div>
                             <div id="admin-pending-keluar-list" class="space-y-2"></div>
                         </div>
@@ -860,10 +879,19 @@
         function buildWhatsAppReminderUrl(tx) {
             const phone = normalizePhoneWA(tx.phone || DEFAULT_WA_NUMBER);
             const isMasuk = tx.type === 'MASUK';
+            const isKeluar = tx.type === 'KELUAR';
             const tgl = formatFullDateID(tx.date);
-            const message = isMasuk
-                ? `Halo ${tx.party},\n\nKami dari *Admin Sistem Inventaris* ingin mengingatkan terkait *Pemasukan / Pengembalian Barang*:\n- ID: ${tx.id}\n- Barang: ${tx.itemName}\n- Jumlah: ${tx.qty} ${tx.unit}\n- Tanggal: ${tgl}\n- Keterangan: ${tx.note || '-'}\n\nMohon konfirmasinya. Terima kasih.`
-                : `Halo ${tx.party},\n\nKami dari *Admin Sistem Inventaris* ingin mengingatkan terkait *Pengambilan / Pengembalian Barang*:\n- ID: ${tx.id}\n- Barang: ${tx.itemName}\n- Jumlah: ${tx.qty} ${tx.unit}\n- Tanggal Ambil: ${tgl}\n- Keperluan: ${tx.note || '-'}\n\nMohon informasi atau konfirmasi pengembalian barangnya. Terima kasih.`;
+
+            let message = '';
+
+            if (isMasuk) {
+                message = `Halo ${tx.party},\n\nKami dari *Admin Sistem Inventaris* mengonfirmasi bahwa barang pada *Pemasukan Barang* *sudah terkirim / diterima*:\n- ID: ${tx.id}\n- Barang: ${tx.itemName}\n- Jumlah: ${tx.qty} ${tx.unit}\n- Tanggal Terima: ${tgl}\n- Keterangan: ${tx.note || '-'}\n\nTerima kasih atas pengirimannya.`;
+            } else if (isKeluar) {
+                message = `Halo ${tx.party},\n\nKami dari *Admin Sistem Inventaris* ingin mengingatkan terkait *Pengambilan & Pengembalian Barang*:\n- ID: ${tx.id}\n- Barang: ${tx.itemName}\n- Jumlah: ${tx.qty} ${tx.unit}\n- Tanggal Ambil: ${tgl}\n- Keperluan: ${tx.note || '-'}\n\nMohon konfirmasi pengembalian barangnya. Terima kasih.`;
+            } else {
+                message = `Halo ${tx.party},\n\nInformasi transaksi *${tx.id}* (${tx.itemName}, ${tx.qty} ${tx.unit}) pada tanggal ${tgl}.`;
+            }
+
             return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
         }
 
