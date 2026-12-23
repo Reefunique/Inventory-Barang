@@ -374,7 +374,6 @@
                     <div id="admin-items-list" class="space-y-2.5"></div>
                 </div>
 
-                <!-- SUBTAB KONFIRMASI: KOLOM MASUK & KOLOM KELUAR -->
                 <div id="admin-subtab-konfirmasi" class="hidden space-y-3">
                     <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5 flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -387,7 +386,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
-                        <!-- Kolom Masuk -->
                         <div class="bg-white rounded-2xl p-3 shadow-[0_2px_10px_rgba(15,23,42,0.04)] border border-emerald-200/80 space-y-2.5">
                             <div class="flex items-center justify-between pb-2 border-b border-emerald-100">
                                 <span class="text-xs font-extrabold text-[#0E9F6E] flex items-center gap-1.5">
@@ -398,7 +396,6 @@
                             <div id="admin-pending-masuk-list" class="space-y-2.5"></div>
                         </div>
 
-                        <!-- Kolom Keluar -->
                         <div class="bg-white rounded-2xl p-3 shadow-[0_2px_10px_rgba(15,23,42,0.04)] border border-rose-200/80 space-y-2.5">
                             <div class="flex items-center justify-between pb-2 border-b border-rose-100">
                                 <span class="text-xs font-extrabold text-rose-600 flex items-center gap-1.5">
@@ -718,6 +715,22 @@
         let deferredInstallPrompt = null;
         let txCart = {};
 
+        function parseMoneyUI(val) {
+            if (typeof val === 'number' && !isNaN(val)) return val;
+            if (!val) return 0;
+            const cleaned = String(val)
+                .replace(/Rp/gi, '')
+                .replace(/\s+/g, '')
+                .replace(/\./g, '')
+                .replace(',', '.');
+            const n = Number(cleaned);
+            return isNaN(n) ? 0 : n;
+        }
+
+        function formatRp(val) {
+            return 'Rp ' + parseMoneyUI(val).toLocaleString('id-ID');
+        }
+
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -748,7 +761,12 @@
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
             });
-            return await res.json();
+            const text = await res.text();
+            try {
+                return JSON.parse(text);
+            } catch (_) {
+                throw new Error('Respons server bukan JSON (cek izin Deploy Web App: Anyone).');
+            }
         }
 
         async function syncFromGoogleSheet(showNotification = false) {
@@ -763,17 +781,27 @@
 
             try {
                 const res = await fetch(`${APPS_SCRIPT_URL}?action=getAllData&t=${Date.now()}`);
-                const data = await res.json();
+                const text = await res.text();
+                const data = JSON.parse(text);
                 if (data && data.success) {
                     state.autoApproveDefault = !!data.autoApproveDefault;
-                    state.items = Array.isArray(data.items) ? data.items : [];
-                    state.transactions = Array.isArray(data.transactions) ? data.transactions : [];
+                    state.items = Array.isArray(data.items)
+                        ? data.items.map(i => Object.assign({}, i, { price: parseMoneyUI(i.price) }))
+                        : [];
+                    state.transactions = Array.isArray(data.transactions)
+                        ? data.transactions.map(t => Object.assign({}, t, {
+                            unitPrice: parseMoneyUI(t.unitPrice),
+                            totalPrice: parseMoneyUI(t.totalPrice)
+                        }))
+                        : [];
                     saveState();
                     refreshUI();
                     if (showNotification) showToast('Data berhasil disinkronkan dari Database!', 'success');
+                } else if (showNotification) {
+                    showToast((data && data.error) || 'Respons Database tidak valid.', 'error');
                 }
             } catch (err) {
-                if (showNotification) showToast('Gagal sinkronisasi dengan Database.', 'error');
+                if (showNotification) showToast('Gagal sinkronisasi: cek Deploy Apps Script (Anyone).', 'error');
             } finally {
                 if (icon) icon.classList.remove('fa-spin');
                 if (statusText) statusText.textContent = 'Pemasukan & Pengambilan Barang';
@@ -798,10 +826,7 @@
         function maskPhoneWA(raw) {
             const normalized = normalizePhoneWA(raw);
             if (!normalized || normalized.length <= 4) return normalized;
-            const start = normalized.slice(0, 2);
-            const end = normalized.slice(-2);
-            const middle = '*'.repeat(normalized.length - 4);
-            return start + middle + end;
+            return normalized.slice(0, 2) + '*'.repeat(normalized.length - 4) + normalized.slice(-2);
         }
 
         function buildWhatsAppReminderUrl(tx) {
@@ -866,8 +891,6 @@
                 localStorage.setItem(ADMIN_PIN_STORAGE_KEY, pin);
             } catch (e) {}
         }
-
-        function formatRp(val) { return 'Rp ' + Number(val || 0).toLocaleString('id-ID'); }
 
         function formatShortDate(dateStr) {
             if (!dateStr) return '-';
@@ -1191,9 +1214,9 @@
         function renderBerandaStats() {
             const totalStok = state.items.reduce((sum, i) => sum + Number(i.stock), 0);
             const totalMasukUnit = state.transactions.filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((sum, t) => sum + Number(t.qty), 0);
-            const totalMasukRp = state.transactions.filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((sum, t) => sum + Number(t.totalPrice), 0);
+            const totalMasukRp = state.transactions.filter(t => t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((sum, t) => sum + parseMoneyUI(t.totalPrice), 0);
             const totalKeluarUnit = state.transactions.filter(t => t.type === 'KELUAR' && t.status === 'APPROVED').reduce((sum, t) => sum + Number(t.qty), 0);
-            const totalKeluarRp = state.transactions.filter(t => t.type === 'KELUAR' && t.status === 'APPROVED').reduce((sum, t) => sum + Number(t.totalPrice), 0);
+            const totalKeluarRp = state.transactions.filter(t => t.type === 'KELUAR' && t.status === 'APPROVED').reduce((sum, t) => sum + parseMoneyUI(t.totalPrice), 0);
             const pendingCount = state.transactions.filter(t => t.status === 'PENDING').length;
 
             document.getElementById('card-stok-tersedia').textContent = totalStok;
@@ -1226,8 +1249,16 @@
             if (dates.length === 0) dates = [today];
 
             const labels = dates.map(d => formatShortDate(d));
-            const masukSeries = dates.map(d => filteredTx.filter(t => t.date === d && t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED')).reduce((s, t) => s + Number(t.qty), 0));
-            const keluarSeries = dates.map(d => filteredTx.filter(t => t.date === d && t.type === 'KELUAR' && t.status === 'APPROVED')).reduce((s, t) => s + Number(t.qty), 0));
+            const masukSeries = dates.map(d =>
+                filteredTx
+                    .filter(t => t.date === d && t.type === 'MASUK' && (t.status === 'COMPLETED' || t.status === 'APPROVED'))
+                    .reduce((s, t) => s + Number(t.qty), 0)
+            );
+            const keluarSeries = dates.map(d =>
+                filteredTx
+                    .filter(t => t.date === d && t.type === 'KELUAR' && t.status === 'APPROVED')
+                    .reduce((s, t) => s + Number(t.qty), 0)
+            );
 
             if (activityChart) activityChart.destroy();
             activityChart = new Chart(ctx, {
@@ -1515,7 +1546,7 @@
             let totalQty = 0, totalRp = 0, hasStockIssue = false;
 
             cartEl.innerHTML = entries.map(({ item, qty }) => {
-                const subRp = item.price * qty;
+                const subRp = parseMoneyUI(item.price) * qty;
                 totalQty += qty; totalRp += subRp;
                 const exceeds = type === 'KELUAR' && qty > item.stock;
                 if (exceeds) hasStockIssue = true;
@@ -1607,12 +1638,13 @@
             const createdTxs = cartEntries.map(({ item, qty }, idx) => {
                 const itemIdx = state.items.findIndex(i => i.id === item.id);
                 if (isAuto && itemIdx !== -1) state.items[itemIdx].stock += (type === 'MASUK' ? qty : -qty);
+                const priceNum = parseMoneyUI(item.price);
 
                 return {
                     id: 'TRX-' + (baseTs + idx).toString().slice(-5),
                     date, timestamp: baseTs + idx, type,
                     itemId: item.id, itemName: item.name, category: item.category, unit: item.unit,
-                    qty, unitPrice: item.price, totalPrice: qty * item.price,
+                    qty, unitPrice: priceNum, totalPrice: qty * priceNum,
                     party, phone,
                     note: note || (type === 'KELUAR' ? 'Pengambilan barang' : 'Pemasukan barang'),
                     adminNote: isAuto ? 'Diproses otomatis' : '',
@@ -1648,7 +1680,7 @@
                 <button onclick="setAdminCategoryFilter('${cat}')" class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${cat === activeCategoryFilter ? 'bg-[#5348E0] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${cat === 'ALL' ? 'Semua Jenis' : cat}</button>
             `).join('');
 
-            document.getElementById('admin-total-asset-value').textContent = formatRp(state.items.reduce((s, i) => s + (i.stock * i.price), 0));
+            document.getElementById('admin-total-asset-value').textContent = formatRp(state.items.reduce((s, i) => s + (i.stock * parseMoneyUI(i.price)), 0));
             const filtered = state.items.filter(item =>
                 (item.name.toLowerCase().includes(search) || item.category.toLowerCase().includes(search)) &&
                 (activeCategoryFilter === 'ALL' || item.category === activeCategoryFilter)
@@ -1688,7 +1720,7 @@
                 document.getElementById('edit-item-category').value = item.category;
                 document.getElementById('edit-item-unit').value = item.unit;
                 document.getElementById('edit-item-stock').value = item.stock;
-                document.getElementById('edit-item-price').value = item.price;
+                document.getElementById('edit-item-price').value = parseMoneyUI(item.price);
             } else {
                 document.getElementById('item-modal-title').textContent = 'Tambahkan Barang Baru';
                 document.getElementById('edit-item-name').value = '';
@@ -1711,7 +1743,7 @@
                 category: document.getElementById('edit-item-category').value.trim(),
                 unit: document.getElementById('edit-item-unit').value.trim(),
                 stock: parseInt(document.getElementById('edit-item-stock').value, 10) || 0,
-                price: parseInt(document.getElementById('edit-item-price').value, 10) || 0
+                price: parseMoneyUI(document.getElementById('edit-item-price').value)
             };
 
             const idx = state.items.findIndex(i => i.id === itemObj.id);
@@ -1723,7 +1755,9 @@
             try {
                 const res = await postToBackend({ action: 'saveItem', item: itemObj });
                 if (res && res.success && res.data) {
-                    state.items = res.data.items; saveState(); refreshUI();
+                    state.items = res.data.items;
+                    if (Array.isArray(res.data.transactions)) state.transactions = res.data.transactions;
+                    saveState(); refreshUI();
                     showToast('Data barang tersimpan di Database!', 'success');
                 }
             } catch (err) {}
@@ -1892,7 +1926,7 @@
 
         function exportToCSV() {
             const headers = ['ID', 'Tanggal', 'Tipe', 'Barang', 'Kategori', 'Jumlah', 'Satuan', 'Harga Satuan', 'Total Nilai', 'Pihak Terkait', 'No HP WA', 'Keterangan', 'Keterangan Admin', 'Status'];
-            const rows = state.transactions.map(t => [t.id, t.date, t.type, `"${t.itemName}"`, `"${t.category}"`, t.qty, t.unit, t.unitPrice, t.totalPrice, `"${t.party}"`, normalizePhoneWA(t.phone || DEFAULT_WA_NUMBER), `"${t.note || ''}"`, `"${t.adminNote || ''}"`, t.status]);
+            const rows = state.transactions.map(t => [t.id, t.date, t.type, `"${t.itemName}"`, `"${t.category}"`, t.qty, t.unit, parseMoneyUI(t.unitPrice), parseMoneyUI(t.totalPrice), `"${t.party}"`, normalizePhoneWA(t.phone || DEFAULT_WA_NUMBER), `"${t.note || ''}"`, `"${t.adminNote || ''}"`, t.status]);
             const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
             const link = document.createElement('a');
             link.setAttribute('href', encodeURI(csv));
