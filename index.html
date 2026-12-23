@@ -8,10 +8,12 @@
     <!-- PWA Manifest & Meta -->
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#5348E0">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Inventaris">
-    <link rel="apple-touch-icon" href="./logo-mwr.png">
+    <meta name="apple-mobile-web-app-title" content="Inventaris Barang">
+    <link rel="icon" type="image/png" href="./logo-inventaris%20barang.png">
+    <link rel="apple-touch-icon" href="./logo-inventaris%20barang.png">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -73,8 +75,9 @@
                     <i class="fa-solid fa-bars text-base"></i>
                 </button>
 
-                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0">
-                    <svg class="w-6 h-6 text-[#1E293B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden p-1">
+                    <img src="./logo-inventaris%20barang.png" alt="Logo" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <svg style="display:none;" class="w-6 h-6 text-[#1E293B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
                         <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
                         <line x1="12" y1="22.08" x2="12" y2="12"></line>
@@ -100,8 +103,8 @@
     <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 bg-white shadow-2xl transform -translate-x-full transition-transform duration-250 ease-out flex flex-col">
         <div class="bg-[#5348E0] text-white p-5 pt-8 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-white text-[#5348E0] flex items-center justify-center font-bold shadow-sm">
-                    <i class="fa-solid fa-boxes-stacked"></i>
+                <div class="w-9 h-9 rounded-full bg-white text-[#5348E0] flex items-center justify-center font-bold shadow-sm overflow-hidden p-0.5">
+                    <img src="./logo-inventaris%20barang.png" alt="Logo" class="w-full h-full object-contain rounded-full">
                 </div>
                 <div>
                     <div class="font-bold text-sm">Menu Inventaris</div>
@@ -274,7 +277,7 @@
                 </div>
                 <div>
                     <h2 class="text-base font-extrabold text-slate-900">Akses Terkunci - Login Admin</h2>
-                    <p class="text-xs text-slate-500 mt-1">Masukkan <strong>PIN 4 Karakter</strong> sesuai <strong>Database</strong> admin aktif.</p>
+                    <p class="text-xs text-slate-500 mt-1">Masukkan <strong>PIN 4 Karakter</strong> (huruf/angka) sesuai database admin aktif.</p>
                 </div>
 
                 <div id="pin-lockout-banner" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 space-y-1">
@@ -580,7 +583,8 @@
             </div>
             <div id="tx-detail-body" class="p-5 space-y-4 overflow-y-auto text-xs"></div>
             <div class="p-4 border-t border-slate-100 bg-slate-50 shrink-0 flex gap-2">
-                <button id="detail-wa-btn" type="button" class="flex-1 py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <!-- HANYA TAMPIL DI ADMIN -->
+                <button id="detail-wa-btn" type="button" class="hidden flex-1 py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow-2xs">
                     <i class="fa-brands fa-whatsapp text-sm"></i> Ingatkan via WA
                 </button>
                 <button onclick="closeTxDetailModal()" class="flex-1 py-3 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">Tutup Detail</button>
@@ -666,7 +670,7 @@
                     </div>
                     <div>
                         <h4 class="text-sm font-bold text-slate-900">Ubah PIN Admin</h4>
-                        <p class="text-[11px] text-slate-500">Gunakan 4 karakter PIN baru</p>
+                        <p class="text-[11px] text-slate-500">Gunakan 4 karakter (huruf/angka)</p>
                     </div>
                 </div>
                 <button onclick="closeChangePinModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
@@ -677,15 +681,15 @@
             <form onsubmit="handleChangePinSubmit(event)" class="space-y-3">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">PIN Lama (4 Karakter)</label>
-                    <input type="password" id="old-pin-input" maxlength="4" minlength="4" required autocomplete="off" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-lg font-extrabold py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0]">
+                    <input type="password" id="old-pin-input" maxlength="4" minlength="4" required autocomplete="off" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-lg font-extrabold py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] uppercase">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">PIN Baru (4 Karakter)</label>
-                    <input type="password" id="new-pin-input" maxlength="4" minlength="4" required autocomplete="off" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-lg font-extrabold py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0]">
+                    <input type="password" id="new-pin-input" maxlength="4" minlength="4" required autocomplete="off" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-lg font-extrabold py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] uppercase">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Konfirmasi PIN Baru</label>
-                    <input type="password" id="confirm-new-pin-input" maxlength="4" minlength="4" required autocomplete="off" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-lg font-extrabold py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0]">
+                    <input type="password" id="confirm-new-pin-input" maxlength="4" minlength="4" required autocomplete="off" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-lg font-extrabold py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#5348E0] uppercase">
                 </div>
                 <p id="change-pin-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl py-2 px-3"></p>
                 <div class="flex gap-2 pt-1">
@@ -714,6 +718,10 @@
         let currentCompressedPhotoInfo = '';
         let deferredInstallPrompt = null;
         let txCart = {};
+
+        function normalizePin(val) {
+            return String(val || '').trim().toUpperCase();
+        }
 
         function parseMoneyUI(val) {
             if (typeof val === 'number' && !isNaN(val)) return val;
@@ -840,6 +848,7 @@
         }
 
         function sendWaReminder(txId) {
+            if (!isAdminAuthenticated) return;
             const tx = state.transactions.find(t => t.id === txId);
             if (!tx) return;
             window.open(buildWhatsAppReminderUrl(tx), '_blank', 'noopener,noreferrer');
@@ -880,7 +889,7 @@
 
         function getLocalAdminPin() {
             try {
-                return localStorage.getItem(ADMIN_PIN_STORAGE_KEY) || '1234';
+                return normalizePin(localStorage.getItem(ADMIN_PIN_STORAGE_KEY) || '1234');
             } catch (e) {
                 return '1234';
             }
@@ -888,7 +897,7 @@
 
         function setLocalAdminPin(pin) {
             try {
-                localStorage.setItem(ADMIN_PIN_STORAGE_KEY, pin);
+                localStorage.setItem(ADMIN_PIN_STORAGE_KEY, normalizePin(pin));
             } catch (e) {}
         }
 
@@ -1014,19 +1023,22 @@
         function clearPinError() { document.getElementById('pin-error-msg').classList.add('hidden'); }
 
         async function verifyPinWithSheetBackend(pin) {
+            const cleanPin = normalizePin(pin);
             if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.trim() !== '') {
                 try {
-                    const data = await postToBackend({ action: 'verifyAdminPin', pin });
+                    const data = await postToBackend({ action: 'verifyAdminPin', pin: cleanPin });
                     if (data && data.valid === true) {
                         currentAdminName = data.adminName || 'Admin';
-                        setLocalAdminPin(pin);
-                        return true;
+                        setLocalAdminPin(cleanPin);
+                        return { valid: true };
                     }
-                    if (data && data.valid === false) return false;
+                    if (data && data.valid === false) {
+                        return { valid: false, message: data.message || 'PIN tidak sesuai.' };
+                    }
                 } catch (e) {}
             }
             await new Promise(r => setTimeout(r, 150));
-            return pin === getLocalAdminPin();
+            return { valid: cleanPin === getLocalAdminPin() };
         }
 
         async function handleVerifyAdminPin(e) {
@@ -1036,14 +1048,14 @@
             const input = document.getElementById('admin-pin-input');
             const btn = document.getElementById('admin-pin-submit-btn');
             const errEl = document.getElementById('pin-error-msg');
-            const pinValue = input.value.trim();
+            const pinValue = normalizePin(input.value);
 
             if (pinValue.length !== 4) { errEl.textContent = 'PIN harus terdiri dari 4 karakter.'; errEl.classList.remove('hidden'); return; }
             btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa PIN...';
 
             try {
-                const isValid = await verifyPinWithSheetBackend(pinValue);
-                if (isValid) {
+                const result = await verifyPinWithSheetBackend(pinValue);
+                if (result.valid) {
                     savePinLockState({ failedAttempts: 0, lockedUntil: 0 });
                     isAdminAuthenticated = true; input.value = ''; errEl.classList.add('hidden');
                     renderAdminGateState(); refreshUI();
@@ -1055,7 +1067,7 @@
                         checkPinLockoutStatus(); showToast('Gagal 3 kali! Akses terkunci selama 5 menit.', 'error');
                     } else {
                         savePinLockState({ failedAttempts: attempts, lockedUntil: 0 });
-                        errEl.textContent = `PIN salah! Sisa percobaan: ${MAX_PIN_ATTEMPTS - attempts} kali.`;
+                        errEl.textContent = `${result.message || 'PIN salah!'} Sisa percobaan: ${MAX_PIN_ATTEMPTS - attempts} kali.`;
                         errEl.classList.remove('hidden'); input.value = ''; input.focus();
                     }
                 }
@@ -1082,9 +1094,9 @@
 
         async function handleChangePinSubmit(e) {
             e.preventDefault();
-            const oldPin = document.getElementById('old-pin-input').value.trim();
-            const newPin = document.getElementById('new-pin-input').value.trim();
-            const confirmPin = document.getElementById('confirm-new-pin-input').value.trim();
+            const oldPin = normalizePin(document.getElementById('old-pin-input').value);
+            const newPin = normalizePin(document.getElementById('new-pin-input').value);
+            const confirmPin = normalizePin(document.getElementById('confirm-new-pin-input').value);
             const errEl = document.getElementById('change-pin-error');
             const btn = document.getElementById('change-pin-submit-btn');
 
@@ -1099,27 +1111,31 @@
                 return;
             }
 
-            const validOld = await verifyPinWithSheetBackend(oldPin);
-            if (!validOld) {
-                errEl.textContent = 'PIN lama tidak sesuai.';
-                errEl.classList.remove('hidden');
-                return;
-            }
-
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
             errEl.classList.add('hidden');
 
             try {
-                setLocalAdminPin(newPin);
                 if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.trim() !== '') {
-                    await postToBackend({ action: 'updateAdminPin', oldPin, newPin });
+                    const res = await postToBackend({ action: 'updateAdminPin', oldPin, newPin });
+                    if (!res || !res.success) {
+                        errEl.textContent = (res && res.message) || 'Gagal mengubah PIN di Database.';
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+                } else {
+                    if (oldPin !== getLocalAdminPin()) {
+                        errEl.textContent = 'PIN lama tidak sesuai.';
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
                 }
+                setLocalAdminPin(newPin);
                 closeChangePinModal();
-                showToast('PIN Admin berhasil diperbarui!', 'success');
+                showToast('PIN Admin berhasil diperbarui di Database!', 'success');
             } catch (err) {
-                closeChangePinModal();
-                showToast('PIN tersimpan lokal (sinkronisasi server tertunda).', 'warning');
+                errEl.textContent = 'Gagal terhubung ke server: ' + (err.message || '');
+                errEl.classList.remove('hidden');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = 'Simpan PIN';
@@ -1350,7 +1366,21 @@
                 ? normalizePhoneWA(tx.phone || DEFAULT_WA_NUMBER)
                 : maskPhoneWA(tx.phone || DEFAULT_WA_NUMBER);
             document.getElementById('detail-tx-id').textContent = `${tx.id} • ${formatFullDateID(tx.date)}`;
-            document.getElementById('detail-wa-btn').onclick = () => sendWaReminder(tx.id);
+
+            // TOMBOL INGATKAN WA HANYA TAMPIL JIKA ADMIN SUDAH LOGIN
+            const waBtn = document.getElementById('detail-wa-btn');
+            if (isAdminAuthenticated) {
+                waBtn.classList.remove('hidden');
+                waBtn.onclick = () => sendWaReminder(tx.id);
+            } else {
+                waBtn.classList.add('hidden');
+                waBtn.onclick = null;
+            }
+
+            const phoneHtml = isAdminAuthenticated
+                ? `<a href="${buildWhatsAppReminderUrl(tx)}" target="_blank" class="font-mono font-bold text-[#0E9F6E] hover:underline"><i class="fa-brands fa-whatsapp"></i> ${displayPhone}</a>`
+                : `<span class="font-mono font-semibold text-slate-600">${displayPhone}</span>`;
+
             document.getElementById('tx-detail-body').innerHTML = `
                 <div class="flex items-center justify-between">
                     ${getMiniStatusBadge(tx.status, tx.type)}
@@ -1360,7 +1390,7 @@
                     <div class="flex justify-between gap-2"><span class="text-slate-400">Barang</span><span class="font-bold text-slate-900 text-right">${tx.itemName}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-slate-400">Kategori</span><span class="font-semibold text-slate-700">${tx.category || '-'}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-slate-400">${isMasuk ? 'Supplier' : 'Pengambil'}</span><span class="font-semibold text-slate-800">${tx.party}</span></div>
-                    <div class="flex justify-between gap-2"><span class="text-slate-400">No. WhatsApp</span><a href="${buildWhatsAppReminderUrl(tx)}" target="_blank" class="font-mono font-bold text-[#0E9F6E] hover:underline"><i class="fa-brands fa-whatsapp"></i> ${displayPhone}</a></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">No. WhatsApp</span>${phoneHtml}</div>
                     <div class="flex justify-between gap-2 pt-1.5 border-t border-slate-200/80"><span class="text-slate-500 font-semibold">Total Nilai</span><span class="font-extrabold text-[#5348E0]">${formatRp(tx.totalPrice)}</span></div>
                 </div>
                 <div>
