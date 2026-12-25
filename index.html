@@ -552,7 +552,7 @@
                         <label class="block text-[11px] font-bold text-slate-700 mb-1 truncate">No. WhatsApp <span class="text-rose-500">*</span></label>
                         <div class="relative">
                             <i class="fa-brands fa-whatsapp text-emerald-500 text-xs absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-                            <input type="tel" id="tx-phone" required placeholder="62831..." value="6283133772292" class="w-full pl-7 pr-2.5 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                            <input type="tel" id="tx-phone" required placeholder="62831..." value=" " class="w-full pl-7 pr-2.5 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
                         </div>
                     </div>
                     <div>
@@ -1678,7 +1678,7 @@
             } else {
                 header.className = 'px-4 py-3.5 bg-[#D97706] text-white flex items-center justify-between shrink-0';
                 title.textContent = 'Form Pemasukan Barang';
-                document.getElementById('tx-party-label').innerHTML = 'Supplier / Sumber <span class="text-rose-500">*</span>';
+                document.getElementById('tx-party-label').innerHTML = 'Nama <span class="text-rose-500">*</span>';
                 document.getElementById('tx-party').placeholder = 'Nama Supplier / Toko';
                 btn.className = `w-full py-3 ${isAuto ? 'bg-[#D97706]' : 'bg-[#5348E0]'} text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-2`;
                 btn.innerHTML = isAuto ? '<i class="fa-solid fa-circle-check"></i> Simpan Pemasukan Barang' : '<i class="fa-solid fa-paper-plane"></i> Ajukan Pemasukan Barang';
